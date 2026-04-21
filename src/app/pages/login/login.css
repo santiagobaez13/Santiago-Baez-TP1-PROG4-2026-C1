@@ -1,0 +1,66 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+#carta-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  border: 2px solid #ccc;
+  border-radius: 16px;
+  width: 420px;
+}
+
+#carta-datos div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.65rem;
+}
+
+input {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input.error {
+  border-color: red;
+}
+
+#botones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#botonesExtra {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+#botonesExtra button {
+  flex: 1;
+}
+
+button {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-family: "Press Start 2P", sans-serif;
+  font-size: 0.6rem;
+}

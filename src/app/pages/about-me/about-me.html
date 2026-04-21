@@ -1,9 +1,43 @@
-<div>
-    @if(this.githubService.usuarioGithub()){
-        <h1>{{this.githubService.usuarioGithub().name}}</h1>
-        <img alt="github foto perfil" [src]="this.githubService.usuarioGithub().avatar_url">
-    }
-    
-    <h3>Explicacion juego</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam itaque corrupti reprehenderit? Doloribus explicabo obcaecati quisquam a. Sapiente debitis facere eius, quam similique reiciendis ab eligendi sequi inventore earum vitae?</p>
+<div class="about-container">
+  @if (this.githubService.usuarioGithub()) {
+    <h1>{{ this.githubService.usuarioGithub().name }}</h1>
+    <img
+      class="perfil-img"
+      alt="github foto perfil"
+      [src]="this.githubService.usuarioGithub().avatar_url"
+    />
+  }
+
+  <div class="juego-descripcion">
+    <h3>Brainrot Shop — Mi juego propio</h3>
+    <p>
+      Brainrot Shop es un juego de compras estratégicas inspirado en la tienda del TFT (Teamfight
+      Tactics). Tenés <strong>1 minuto</strong> y una cantidad inicial de oro para comprar brainrots
+      de una tienda rotativa, con el objetivo de conseguir la mayor puntuación posible antes de que
+      se acabe el tiempo.
+    </p>
+
+    <h5>¿Cómo se juega?</h5>
+    <p>
+      Cada partida presenta una tienda con <strong>5 brainrots aleatorios</strong>. Podés comprar
+      los que quieras según tu oro disponible. La tienda se renueva sola cada
+      <strong>5 segundos</strong>, o podés hacer un reroll manual gastando
+      <strong>2 de oro</strong>. Todo se maneja únicamente con el mouse.
+    </p>
+
+    <h5>Rarezas y puntuación</h5>
+    <ul>
+      <li>Común — 2 oro → 10 pts</li>
+      <li>Especial — 4 oro → 30 pts</li>
+      <li>Mítico — 7 oro → 70 pts</li>
+      <li>Legendario — 12 oro → 150 pts</li>
+    </ul>
+
+    <h5>Sistema de sinergias</h5>
+    <p>
+      Si comprás <strong>2 copias del mismo brainrot</strong>, el próximo de ese tipo vale el doble.
+      Con <strong>3 copias</strong>, vale cuatro veces más. ¿Vale la pena perseguir duplicados
+      arriesgando oro y tiempo, o mejor diversificás y asegurás puntos?
+    </p>
+  </div>
 </div>

@@ -1,1 +1,11 @@
-<p>home works!</p>
+<div id="juegos">
+    @for (elemento of cards; track elemento.titulo){
+        <app-card
+        [titulo]="elemento.titulo",
+        [descripcion]="elemento.descripcion",
+        [imagen]="elemento.imagen",
+        [link]="elemento.link",
+        [textoLink]="elemento.textoLink"
+        ></app-card>
+    }
+</div>

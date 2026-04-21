@@ -1,0 +1,32 @@
+.about-container {
+    margin: 40px auto;
+    width: 600px;
+    max-width: 90%;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    background-color: #efe1a7fc;
+}
+
+.perfil-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;     
+    object-position: top;    
+}
+
+.juego-descripcion {
+    width: 100%;
+    text-align: left;
+}
+
+.juego-descripcion h3,
+.juego-descripcion h5 {
+    text-align: center;
+}

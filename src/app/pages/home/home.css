@@ -1,0 +1,35 @@
+body{
+    background-color:antiquewhite;
+    margin: 0;
+    padding: 0;
+}
+#juegos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  padding: 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  justify-items: center;
+}
+ h1 {
+    font-size: small;
+}
+img {
+    width: 100px;
+    height: 100px;
+}
+button {
+    font-family: "Press Start 2P";
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px;
+    background-color: rgb(252, 82, 82);
+    box-shadow:  rgb(179, 45, 27) -5px -5px inset;
+    border: none;
+    cursor: pointer;
+}
+button:hover{
+    background-color: rgb(236, 106, 106);
+    box-shadow:  rgb(207, 74, 56) -5px -5px inset;
+}

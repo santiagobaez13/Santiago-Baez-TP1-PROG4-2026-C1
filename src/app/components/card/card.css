@@ -1,0 +1,59 @@
+#carta {
+  border: 2px solid #333;
+  border-radius: 16px;
+  width: 280px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+#carta img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: #eee;
+}
+
+#carta div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  flex: 1;
+  padding-top: 12px;
+}
+
+#carta h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+#carta h2 {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: #555;
+  margin: 0;
+}
+
+button {
+  font-family: "Press Start 2P";
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: #e89e4fca;
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: white;
+}
+
+button:hover {
+  background-color: #e89e4fca;
+}

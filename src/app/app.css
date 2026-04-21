@@ -1,0 +1,44 @@
+header {
+  background-color: #efe1a7fc;
+  padding: 12px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+nav button {
+  font-family: "Press Start 2P", sans-serif;
+  font-size: 0.6rem;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #000000;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+nav button:hover {
+  background-color: rgb(252, 82, 82);
+}
+
+main {
+  min-height: calc(100vh - 120px);
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #1a1a1a;
+  color: #888;
+  font-size: 0.6rem;
+  font-family: "Press Start 2P", sans-serif;
+}
