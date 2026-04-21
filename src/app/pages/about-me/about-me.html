@@ -1,1 +1,9 @@
-<p>about-me works!</p>
+<div>
+    @if(this.githubService.usuarioGithub()){
+        <h1>{{this.githubService.usuarioGithub().name}}</h1>
+        <img alt="github foto perfil" [src]="this.githubService.usuarioGithub().avatar_url">
+    }
+    
+    <h3>Explicacion juego</h3>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam itaque corrupti reprehenderit? Doloribus explicabo obcaecati quisquam a. Sapiente debitis facere eius, quam similique reiciendis ab eligendi sequi inventore earum vitae?</p>
+</div>
