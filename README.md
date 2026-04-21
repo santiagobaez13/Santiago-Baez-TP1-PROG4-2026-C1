@@ -1,59 +1,75 @@
-# SantiagoBaezlTP1PROG42026C1
+# 🎮 Sala de Juegos — TP #1 Programación IV
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.4.
+Aplicación frontend desarrollada en **Angular** para la materia Programación IV (4º Cuatrimestre).  
+Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos.
 
-## Development server
+---
+> 🚧 **Proyecto en desarrollo** — Se actualiza sprint a sprint.
 
-To start a local development server, run:
+## 🚀 Deploy
+
+**pendiente**
+
+---
+
+## 📋 Descripción
+
+La Sala de Juegos es una aplicación web que ofrece:
+
+- Registro e inicio de sesión de usuarios
+- 4 juegos con condiciones de victoria y derrota claras
+- Sala de chat global en tiempo real
+- Estadísticas y resultados por jugador y por juego
+- Página "Quién Soy" con datos del alumno y explicación del juego propio
+
+---
+
+## 🧩 Juegos disponibles
+
+| Juego | Descripción |
+|---|---|
+| 🎯 Ahorcado | Adivinar la palabra letra por letra usando botones del abecedario |
+| 🃏 Mayor o Menor | Adivinar si la próxima carta del mazo es mayor o menor |
+| ❓ Preguntados | Responder preguntas de una API externa con opciones múltiples |
+| 🎮 Juego Propio | _(descripción pendiente —)_ |
+
+---
+
+## 🛠️ Tecnologías
+
+- [Angular](https://angular.dev/) — Framework frontend
+
+---
+
+## 📦 Instalación y ejecución local
 
 ```bash
+# Clonar el repositorio
+git clone https://github.com/santiagobaez13/Santiago-Baez-TP1-PROG4-2026-C1.git
+
+# Entrar al proyecto
+cd Santiago-Baez-TP1-PROG4-2026-C1
+
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 📅 Sprints
 
-```bash
-ng generate component component-name
-```
+- [] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
+- [ ] **Sprint 2** — Login, Registro con Supabase/Firebase, Home con estado de sesión
+- [ ] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
+- [ ] **Sprint 4** — Preguntados, Juego propio, Listado de resultados
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 👤 Autor
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Santiago Baez**  
+Programación IV — 2026 C1
