@@ -1,5 +1,13 @@
-import { Component } from '@angular/core';
-import { ReactiveFormsModule, Validators, FormControl, FormGroup } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { AuthService } from '../../auth/auth.service';
+import { IRegistro } from '../../auth/auth.interfaces';;
 
 @Component({
   selector: 'app-register',
@@ -8,26 +16,27 @@ import { ReactiveFormsModule, Validators, FormControl, FormGroup } from '@angula
   styleUrl: './register.css',
 })
 export class Register {
+  // injectar el servico
+  authService = inject(AuthService);
 
   formulario = new FormGroup({
-    nombre: new FormControl('',[Validators.minLength(3), Validators.maxLength(15), Validators.required]),
-    apellido: new FormControl('', [Validators.required]),
-    email: new FormControl('',[Validators.required]),
-    password: new FormControl('',[Validators.required])
+    email: new FormControl('', [Validators.email, Validators.required]),
+    nombre: new FormControl('', Validators.required),
+password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
-   mostrar() {
-    if (!this.formulario.valid) {
-      console.log('NO VALIDO');
-      console.log(this.formulario.errors);
-      console.log(this.formulario.getError('maxlength'));
-      console.log(this.formulario.hasError('maxlength'));
-      console.log(this.formulario.get('nombre'));
 
-      console.log(this.formulario.get('nombre')?.touched);
+  accion() {
+    if (this.formulario.invalid) return;
 
-      this.formulario.patchValue({ nombre: 'ASdasaddad' });
-    } else {
-      console.log(this.formulario.value);
-    }
+    this.formulario.value; // {email: "", nombre: "", password: ""}
+
+    this.authService.registrar(this.formulario.value as IRegistro);
   }
+  // async validacionAsincronica(control: AbstractControl) {
+  //   await fetch()
+
+  //   return null;
+
+  //   return { error: "error"};
+  // }
 }

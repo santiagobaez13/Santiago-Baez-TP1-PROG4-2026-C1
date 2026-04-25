@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { ReactiveFormsModule, Validators, FormArray, FormControl, FormGroup } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../auth/auth.service';  
+import { ILogin } from  '../../auth/auth.interfaces';
 
 @Component({
   selector: 'app-login',
@@ -8,13 +10,15 @@ import { ReactiveFormsModule, Validators, FormArray, FormControl, FormGroup } fr
   styleUrl: './login.css',
 })
 export class Login {
+  authService = inject(AuthService);
 
   formulario = new FormGroup({
-    email: new FormControl('',[Validators.required]),
-    password: new FormControl('',[Validators.required])
+    email: new FormControl('', [Validators.required]),
+    password: new FormControl('', Validators.required),
   });
 
-  mostrar() {
-    console.log(this.formulario.value);
+  accion() {
+    this.authService.loguear(this.formulario.value as { email: string; password: string });
+    // this.authService.loguear(this.formulario.value as ILogin);
   }
 }

@@ -1,17 +1,9 @@
-<form [formGroup]="formulario" (ngSubmit)="mostrar()" id="carta-datos">
-    <div> 
-        <label for="email">Email</label>
-        <input name="email" id="email" formControlName="email">
-    </div>
-    <div>
-        <label for="password">Password</label>
-        <input name="password" id="password" formControlName="password">
-    </div>
-    <div id="botones">
-        <button type="submit">Ingresar</button>
-        <div id="botonesExtra">
-            <button>Sesion rapida</button>
-            <button type="reset">Borrar campos</button>
-        </div>
-    </div>
+<form [formGroup]="formulario" (ngSubmit)="accion()">
+  <div>
+    <input type="email" name="email" formControlName="email" placeholder="email" />
+  </div>
+  <div>
+    <input type="password" name="password" formControlName="password" placeholder="password" />
+  </div>
+  <button [disabled]="!formulario.valid">Loguearse</button>
 </form>
