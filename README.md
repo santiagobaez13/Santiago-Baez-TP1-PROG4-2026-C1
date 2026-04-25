@@ -31,7 +31,7 @@ La Sala de Juegos es una aplicación web que ofrece:
 | 🎯 Ahorcado | Adivinar la palabra letra por letra usando botones del abecedario |
 | 🃏 Mayor o Menor | Adivinar si la próxima carta del mazo es mayor o menor |
 | ❓ Preguntados | Responder preguntas de una API externa con opciones múltiples |
-| 🎮 Juego Propio | _(descripción pendiente —)_ |
+| 🎮 Brainrot Shop | Juego de compras estratégicas inspirado en la tienda del TFT. El jugador dispone de 1 minuto y una cantidad inicial de oro para comprar brainrots de una tienda rotativa, con el objetivo de conseguir la mayor puntuación posible antes de que se acabe el tiempo|
 
 ---
 
@@ -62,7 +62,7 @@ ng serve
 
 ## 📅 Sprints
 
-- [] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
+- [X] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
 - [ ] **Sprint 2** — Login, Registro con Supabase/Firebase, Home con estado de sesión
 - [ ] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
 - [ ] **Sprint 4** — Preguntados, Juego propio, Listado de resultados
