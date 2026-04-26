@@ -1,12 +1,26 @@
-<form [formGroup]="formulario" (ngSubmit)="accion()">
+<form [formGroup]="formulario" (ngSubmit)="accion()" id="carta-datos">
   <div>
-    <input type="text" name="nombre" formControlName="nombre" placeholder="nombre" />
+    <input type="text" formControlName="nombre" placeholder="Nombre" />
   </div>
   <div>
-    <input type="email" name="email" formControlName="email" placeholder="email" />
+    <input type="text" formControlName="apellido" placeholder="Apellido" />
   </div>
   <div>
-    <input type="password" name="password" formControlName="password" placeholder="password" />
+    <input type="number" formControlName="edad" placeholder="Edad" />
   </div>
+  <div>
+    <input type="email" formControlName="email" placeholder="Email" />
+  </div>
+  <div>
+    <input type="password" formControlName="password" placeholder="Password" />
+    @if (formulario.get('password')?.touched && formulario.get('password')?.hasError('minlength')) {
+      <small>Mínimo 6 caracteres</small>
+    }
+  </div>
+
+  @if (errorMensaje()) {
+    <small style="color: red">{{ errorMensaje() }}</small>
+  }
+
   <button [disabled]="!formulario.valid">Registrarse</button>
 </form>

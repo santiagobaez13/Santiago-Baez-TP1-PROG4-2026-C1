@@ -1,11 +1,34 @@
+<div id="bienvenida">
+  @if (authService.usuarioActual()) {
+    <p>Bienvenido, {{ authService.usuarioActual()?.user_metadata?.['nombre'] }}!</p>
+    <button (click)="authService.cerrarSesion()">Cerrar sesión</button>
+  } @else {
+    <p>No estás logueado</p>
+    <div id="botonesAuth">
+      <button routerLink="/login">Login</button>
+      <button routerLink="/registro">Registro</button>
+    </div>
+  }
+</div>
+
 <div id="juegos">
-    @for (elemento of cards; track elemento.titulo){
-        <app-card
-        [titulo]="elemento.titulo",
-        [descripcion]="elemento.descripcion",
-        [imagen]="elemento.imagen",
-        [link]="elemento.link",
+  @for (elemento of cards; track elemento.titulo) {
+    @if (authService.usuarioActual()) {
+      <app-card
+        [titulo]="elemento.titulo"
+        [descripcion]="elemento.descripcion"
+        [imagen]="elemento.imagen"
+        [link]="elemento.link"
         [textoLink]="elemento.textoLink"
-        ></app-card>
+      ></app-card>
+    } @else {
+      <app-card
+        [titulo]="elemento.titulo"
+        [descripcion]="elemento.descripcion"
+        [imagen]="elemento.imagen"
+        link=""
+        textoLink="Iniciá sesión para jugar"
+      ></app-card>
     }
+  }
 </div>

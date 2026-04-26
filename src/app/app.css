@@ -42,3 +42,9 @@ footer {
   font-size: 0.6rem;
   font-family: "Press Start 2P", sans-serif;
 }
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

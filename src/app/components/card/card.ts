@@ -15,6 +15,4 @@ export class Card {
   descripcion: InputSignal<string> = input('descripcion');
   link: InputSignal<string> = input('link');
   textoLink: InputSignal<string> = input('textoLink');
-
-  //boton con output
 }

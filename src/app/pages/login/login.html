@@ -1,9 +1,27 @@
-<form [formGroup]="formulario" (ngSubmit)="accion()">
+<form [formGroup]="formulario" (ngSubmit)="accion()" id="carta-datos">
   <div>
-    <input type="email" name="email" formControlName="email" placeholder="email" />
+    <input type="email" name="email" formControlName="email" placeholder="Email" />
+    @if (formulario.get('email')?.touched && formulario.get('email')?.hasError('email')) {
+      <small>Email inválido</small>
+    }
   </div>
   <div>
-    <input type="password" name="password" formControlName="password" placeholder="password" />
+    <input type="password" name="password" formControlName="password" placeholder="Password" />
+    @if (formulario.get('password')?.touched && formulario.get('password')?.hasError('minlength')) {
+      <small>Mínimo 6 caracteres</small>
+    }
   </div>
-  <button [disabled]="!formulario.valid">Loguearse</button>
+
+  @if (errorMensaje()) {
+    <small style="color: red">{{ errorMensaje() }}</small>
+  }
+
+  <div id="botones">
+    <button type="submit" [disabled]="!formulario.valid">Loguearse</button>
+    <div id="botonesExtra">
+      @for (usuario of usuariosRapidos; track usuario.email) {
+        <button type="button" (click)="loginRapido(usuario)">Inicio Rápido</button>
+      }
+    </div>
+  </div>
 </form>

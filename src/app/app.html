@@ -1,9 +1,10 @@
 <header>
   <nav>
     <button routerLink="/home">Home</button>
-<button routerLink="/login">Login</button>
-<button routerLink="/registro">Registro</button>
     <button routerLink="/quien-soy">Quién Soy</button>
+    @if (authS.usuarioActual()) {
+      <span>{{ authS.usuarioActual()?.user_metadata?.['nombre'] }}</span>
+    }
   </nav>
 </header>
 
