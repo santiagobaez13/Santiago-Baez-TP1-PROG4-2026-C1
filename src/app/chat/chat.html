@@ -1,0 +1,16 @@
+<div id="c-chat">
+  <h1>Chat</h1>
+  <div id="c-mensajes">
+    @for (msj of mensajes(); track msj.id) {
+      <div [class]="esMio(msj.usuario) ? 'msj mio' : 'msj'">
+        <small>{{ msj.creado_en }}</small>
+        <p class="nombre">{{ msj.usuario }}</p>
+        <p>{{ msj.contenido }}</p>
+      </div>
+    }
+  </div>
+  <div id="c-enviar">
+    <input name="mensaje" id="mensaje" [(ngModel)]="contenido" (keyup.enter)="enviar()" />
+    <button id="enviar" (click)="enviar()">Enviar</button>
+  </div>
+</div>

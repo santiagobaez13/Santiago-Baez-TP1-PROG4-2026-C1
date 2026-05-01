@@ -34,4 +34,4 @@ export const routes: Routes = [
   loadComponent: () => import('./pages/games/brainrot-tycoon/brainrot-tycoon').then(c => c.BrainrotTycoon),
   canActivate: [authGuard] 
 },
-];
+];  

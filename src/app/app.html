@@ -2,14 +2,23 @@
   <nav>
     <button routerLink="/home">Home</button>
     <button routerLink="/quien-soy">Quién Soy</button>
+    <button (click)="toggleChat()">Chat</button>
     @if (authS.usuarioActual()) {
       <span>{{ authS.usuarioActual()?.user_metadata?.['nombre'] }}</span>
     }
   </nav>
 </header>
-
 <main>
   <router-outlet />
 </main>
+@if (chatAbierto()) {
+  <div id="chat-flotante">
+    @if (authS.usuarioActual()) {
+      <app-chat />
+    } @else {
+      <p>Debés loguearte para chatear</p>
+    }
+  </div>
+}
 
 <footer>Santiago Baez - TP°1</footer>

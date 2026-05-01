@@ -43,8 +43,15 @@ footer {
   font-family: "Press Start 2P", sans-serif;
 }
 
-.perfil {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+#chat-flotante {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  height: 500px;
+  background: antiquewhite;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  overflow: hidden;
+  z-index: 999;
 }
