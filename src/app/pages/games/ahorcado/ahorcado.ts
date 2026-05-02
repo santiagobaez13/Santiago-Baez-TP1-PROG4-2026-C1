@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { PartidasService } from '../../../services/partida.service';
 
 @Component({
   selector: 'app-ahorcado',
@@ -9,15 +10,17 @@ import { CommonModule } from '@angular/common';
 })
 export class Ahorcado implements OnInit {
 
-  palabras = ['angular', 'programacion', 'computadora', 'javascript', 'teclado'];
-  
-  palabra = '';
+  partidasS = inject(PartidasService);
+
+  palabras: string[] = ['angular', 'programacion', 'computadora', 'javascript', 'teclado'];
+  palabra: string = '';
   letrasAdivinadas: string[] = [];
-  errores = 0;
-  maxErrores = 6;
-  estado: 'jugando' | 'gano' | 'perdio' = 'jugando';
-  
-  abecedario = 'abcdefghijklmnñopqrstuvwxyz'.split('');
+  errores: number = 0;
+  maxErrores: number = 6;
+  estado: string = 'jugando';
+  abecedario: string[] = 'abcdefghijklmnñopqrstuvwxyz'.split('');
+  puntaje: number = 0;
+  tiempoInicio: number = 0;
 
   ngOnInit() {
     this.reiniciar();
@@ -28,6 +31,8 @@ export class Ahorcado implements OnInit {
     this.letrasAdivinadas = [];
     this.errores = 0;
     this.estado = 'jugando';
+    this.puntaje = 0;
+    this.tiempoInicio = Date.now();
   }
 
   elegirLetra(letra: string) {
@@ -35,6 +40,10 @@ export class Ahorcado implements OnInit {
     if (this.letrasAdivinadas.includes(letra)) return;
 
     this.letrasAdivinadas.push(letra);
+
+    if (this.palabra.includes(letra)) {
+      this.puntaje += 100;
+    }
 
     if (!this.palabra.includes(letra)) {
       this.errores++;
@@ -47,9 +56,26 @@ export class Ahorcado implements OnInit {
     const gano = this.palabra.split('').every(l => this.letrasAdivinadas.includes(l));
     if (gano) {
       this.estado = 'gano';
+      this.guardar();
     } else if (this.errores >= this.maxErrores) {
       this.estado = 'perdio';
+      this.guardar();
     }
+  }
+
+  async guardar() {
+    const duracion = Math.floor((Date.now() - this.tiempoInicio) / 1000);
+    await this.partidasS.guardarPartida(
+      'ahorcado',
+      this.estado,
+      this.puntaje,
+      duracion,
+      {
+        palabra: this.palabra,
+        letras_seleccionadas: this.letrasAdivinadas.length,
+        errores: this.errores
+      }
+    );
   }
 
   letraUsada(letra: string): boolean {
