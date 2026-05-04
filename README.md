@@ -8,7 +8,7 @@ Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos.
 
 ## 🚀 Deploy
 
-**https://santiago-baez-tp-1-prog-4-2026-c1.vercel.app/login**
+**https://santiago-baez-tp-1-prog-4-2026-c1.vercel.app**
 
 ---
 
