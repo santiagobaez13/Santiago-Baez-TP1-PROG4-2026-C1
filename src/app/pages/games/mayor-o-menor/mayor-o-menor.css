@@ -1,0 +1,110 @@
+.lobby {
+  width: 100%;
+  height: calc(100vh - 120px);
+  background-image: url('/fondo-mesa.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.btn-play {
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  font-family: 'Press Start 2P', sans-serif;
+  background: black;
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 200px;
+  height: 80px;
+}
+.btn-play:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.mesa {
+  width: 100%;
+  height: calc(100vh - 120px);
+  background-image: url('/fondo-mesa.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.score {
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 1.2rem;
+  color: black;
+}
+
+.centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  flex: 1;
+}
+
+.carta {
+  width: 280px;
+  border-radius: 8px;
+}
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subtitulo {
+  font-size: 1.2rem;
+  color: white;
+}
+
+.resultado-turno {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: yellow;
+}
+
+.btn-mayor {
+  padding: 0.8rem 2rem;
+  font-size: 1.5rem;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 200px;
+}
+
+.btn-menor {
+  padding: 0.8rem 2rem;
+  font-size: 1.5rem;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 200px;
+}
+
+.btn-volver {
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  background: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fin {
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+}

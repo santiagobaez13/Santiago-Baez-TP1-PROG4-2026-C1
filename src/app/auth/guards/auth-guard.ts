@@ -13,4 +13,4 @@ export const authGuard: CanActivateFn = async (route, state) => {
   } else {
     return router.navigateByUrl('/auth/login');
   }
-};
+};  

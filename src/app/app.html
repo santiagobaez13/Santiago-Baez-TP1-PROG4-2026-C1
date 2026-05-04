@@ -1,10 +1,17 @@
 <header>
   <nav>
-    <button routerLink="/home">Home</button>
-    <button routerLink="/quien-soy">Quién Soy</button>
+    <button routerLink="/home" routerLinkActive="activo">Home</button>
+    <button routerLink="/quien-soy" routerLinkActive="activo">Quién Soy</button>
     <button (click)="toggleChat()">Chat</button>
     @if (authS.usuarioActual()) {
-      <span>{{ authS.usuarioActual()?.user_metadata?.['nombre'] }}</span>
+      <div id="usuario-menu">
+        <span (click)="toggleDropdown()">{{ authS.usuarioActual()?.user_metadata?.['nombre'] }}</span>
+        @if (dropdownAbierto()) {
+          <div id="dropdown">
+            <button (click)="authS.cerrarSesion()">Cerrar sesión</button>
+          </div>
+        }
+      </div>
     }
   </nav>
 </header>

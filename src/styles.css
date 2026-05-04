@@ -3,9 +3,20 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+html {
+  font-size: 20px;
+}
 body {
   font-family: "Press Start 2P", sans-serif;
-  background-color: #e89e4fca;
-  color: #000000;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 16px;
+}
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }

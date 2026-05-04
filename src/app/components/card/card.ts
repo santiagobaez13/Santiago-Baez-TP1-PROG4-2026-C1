@@ -1,4 +1,4 @@
-import { Component, input, InputSignal,output } from '@angular/core';
+import { Component, input, InputSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -8,11 +8,10 @@ import { RouterLink } from '@angular/router';
   styleUrl: './card.css',
 })
 export class Card {
-  value = input(0);
-
   imagen: InputSignal<string> = input('/preguntados.png');
   titulo: InputSignal<string> = input('titulo');
   descripcion: InputSignal<string> = input('descripcion');
   link: InputSignal<string> = input('link');
   textoLink: InputSignal<string> = input('textoLink');
+  color: InputSignal<string> = input('#1a1a2e');
 }

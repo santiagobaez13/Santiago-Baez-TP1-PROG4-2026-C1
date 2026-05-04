@@ -12,34 +12,10 @@ import { RouterLink } from '@angular/router';
 export class Home {
   authService = inject(AuthService);
 
-  cards = [
-    {
-      titulo: "Brainrot Shop",
-      descripcion: "Hola soy Brainrot Shop un juego original basado en Steal a Brainrot y Teamfight Tactics",
-      imagen: "./brainrotshop.png",
-      link: '/games/brainrot-tycoon',
-      textoLink: 'Jugar'
-    },
-    {
-      titulo: "Mayor o Menor",
-      descripcion: "hola soy el juego de mayor o menor, adivina si el numero es mayor o menor al que te muestro",
-      imagen: "/mayorquemenorque.png",
-      link: '/games/mayor-o-menor',
-      textoLink: 'Jugar'
-    },
-    {
-      titulo: "Preguntados",
-      descripcion: "hola soy el juego de preguntados, responde preguntas de cultura general y gana puntos",
-      imagen: "preguntados.png",
-      link: '/games/preguntados',
-      textoLink: 'Jugar'
-    },
-    {
-      titulo: "Ahorcado",
-      descripcion: "Hola, soy el juego del ahorcado, adivina la palabra antes de que se acabe el tiempo",
-      imagen: "/Ahorcado.png",
-      link: '/games/ahorcado',
-      textoLink: 'Jugar'
-    }
-  ]
+cards = [
+  { titulo: "Brainrot Shop", descripcion: "", imagen: "./brainrotshop.png", link: '/games/brainrot-tycoon', textoLink: 'Jugar', color: '#3d1a00' },
+  { titulo: "Mayor o Menor", descripcion: "", imagen: "/mayorquemenorque.png", link: '/games/mayor-o-menor', textoLink: 'Jugar', color: '#0a2e1a' },
+  { titulo: "Preguntados", descripcion: "", imagen: "preguntados.png", link: '/games/preguntados', textoLink: 'Jugar', color: '#1a0a3d' },
+  { titulo: "Ahorcado", descripcion: "", imagen: "/Ahorcado.png", link: '/games/ahorcado', textoLink: 'Jugar', color: '#2e1a0a' }
+]
 }

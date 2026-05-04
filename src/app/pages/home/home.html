@@ -1,34 +1,31 @@
-<div id="bienvenida">
-  @if (authService.usuarioActual()) {
-    <p>Bienvenido, {{ authService.usuarioActual()?.user_metadata?.['nombre'] }}!</p>
-    <button (click)="authService.cerrarSesion()">Cerrar sesión</button>
-  } @else {
-    <p>No estás logueado</p>
+@if (!authService.usuarioActual()) {
+  <div id="hero">
+    <img src="/favicon.ico" id="favicon-hero" />
+    <h1>Sala de Juegos</h1>
+    <p>Ingresá para competir, ganar puntos y dominar el ranking.</p>
     <div id="botonesAuth">
-      <button routerLink="/login">Login</button>
-      <button routerLink="/registro">Registro</button>
+      <button routerLink="/login">Iniciar sesión</button>
+      <button routerLink="/registro" class="secundario">Registrarse</button>
     </div>
-  }
-</div>
+  </div>
+} @else {
+  <div id="hero">
+    <img src="/favicon.ico" id="favicon-hero" />
+    <h1>Sala de Juegos</h1>
+    <p>Elegí un juego y competí por el ranking.</p>
+  </div>
+}
 
-<div id="juegos">
-  @for (elemento of cards; track elemento.titulo) {
-    @if (authService.usuarioActual()) {
-      <app-card
-        [titulo]="elemento.titulo"
-        [descripcion]="elemento.descripcion"
-        [imagen]="elemento.imagen"
-        [link]="elemento.link"
-        [textoLink]="elemento.textoLink"
-      ></app-card>
-    } @else {
-      <app-card
-        [titulo]="elemento.titulo"
-        [descripcion]="elemento.descripcion"
-        [imagen]="elemento.imagen"
-        link=""
-        textoLink="Iniciá sesión para jugar"
-      ></app-card>
-    }
+<div id="abanico">
+  @if (authService.usuarioActual()) {
+    <app-card class="card-0" [titulo]="cards[0].titulo" [imagen]="cards[0].imagen" [link]="cards[0].link" [textoLink]="cards[0].textoLink" [color]="cards[0].color" />
+    <app-card class="card-1" [titulo]="cards[1].titulo" [imagen]="cards[1].imagen" [link]="cards[1].link" [textoLink]="cards[1].textoLink" [color]="cards[1].color" />
+    <app-card class="card-2" [titulo]="cards[2].titulo" [imagen]="cards[2].imagen" [link]="cards[2].link" [textoLink]="cards[2].textoLink" [color]="cards[2].color" />
+    <app-card class="card-3" [titulo]="cards[3].titulo" [imagen]="cards[3].imagen" [link]="cards[3].link" [textoLink]="cards[3].textoLink" [color]="cards[3].color" />
+  } @else {
+    <app-card class="card-0" [titulo]="cards[0].titulo" [imagen]="cards[0].imagen" link="" textoLink="Iniciá sesión para jugar" [color]="cards[0].color" />
+    <app-card class="card-1" [titulo]="cards[1].titulo" [imagen]="cards[1].imagen" link="" textoLink="Iniciá sesión para jugar" [color]="cards[1].color" />
+    <app-card class="card-2" [titulo]="cards[2].titulo" [imagen]="cards[2].imagen" link="" textoLink="Iniciá sesión para jugar" [color]="cards[2].color" />
+    <app-card class="card-3" [titulo]="cards[3].titulo" [imagen]="cards[3].imagen" link="" textoLink="Iniciá sesión para jugar" [color]="cards[3].color" />
   }
 </div>

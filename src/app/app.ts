@@ -13,7 +13,13 @@ export class App {
   protected readonly title = signal('SantiagoBaezl-TP1-PROG4-2026-C1');
   authS = inject(AuthService);
   chatAbierto = signal(false);
-toggleChat() { 
-  console.log('toggle', this.chatAbierto());
-  this.chatAbierto.update(v => !v); 
-}}
+  dropdownAbierto = signal(false);
+
+  toggleChat() { 
+    this.chatAbierto.update(v => !v); 
+  }
+
+  toggleDropdown() {
+    this.dropdownAbierto.update(v => !v);
+  }
+}
