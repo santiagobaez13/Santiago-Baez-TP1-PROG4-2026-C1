@@ -8,7 +8,7 @@ Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos.
 
 ## 🚀 Deploy
 
-**pendiente**
+**https://santiago-baez-tp-1-prog-4-2026-c1.vercel.app/login**
 
 ---
 
@@ -63,8 +63,8 @@ ng serve
 ## 📅 Sprints
 
 - [X] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
-- [ ] **Sprint 2** — Login, Registro con Supabase/Firebase, Home con estado de sesión
-- [ ] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
+- [X] **Sprint 2** — Login, Registro con Supabase/Firebase, Home con estado de sesión
+- [X] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
 - [ ] **Sprint 4** — Preguntados, Juego propio, Listado de resultados
 
 ---
