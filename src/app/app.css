@@ -109,3 +109,31 @@ footer {
   z-index: 999;
   border: 1px solid #333;
 }
+#chat-no-auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  color: white;
+  font-family: "Press Start 2P", sans-serif;
+  font-size: 0.6rem;
+  text-align: center;
+  padding: 16px;
+}
+
+#chat-no-auth button {
+  padding: 10px 20px;
+  background: rgb(33, 121, 40);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Press Start 2P", sans-serif;
+  font-size: 0.6rem;
+}
+
+#chat-no-auth button:hover {
+  background: rgb(45, 160, 55);
+}

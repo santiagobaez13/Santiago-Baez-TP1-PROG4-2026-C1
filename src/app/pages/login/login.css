@@ -10,9 +10,10 @@
   flex-direction: column;
   gap: 20px;
   padding: 40px;
-  border: 2px solid #ccc;
+  border: 2px solid rgb(33, 121, 40);
   border-radius: 16px;
   width: 420px;
+  background: #111111;
 }
 
 #carta-datos div {
@@ -23,19 +24,31 @@
 
 label {
   font-size: 0.65rem;
+  color: #aaaaaa;
 }
 
 input {
   padding: 10px 14px;
   border-radius: 6px;
-  border: 1px solid #ccc;
+  border: 1px solid #333;
   font-size: 0.9rem;
   width: 100%;
   box-sizing: border-box;
+  background: #1e1e1e;
+  color: #ffffff;
 }
 
-input.error {
-  border-color: red;
+input::placeholder {
+  color: #555;
+}
+
+input:focus {
+  outline: none;
+  border-color: rgb(33, 121, 40);
+}
+
+input.ng-touched.ng-invalid {
+  border-color: #cc4444;
 }
 
 #botones {
@@ -63,4 +76,27 @@ button {
   width: 100%;
   font-family: "Press Start 2P", sans-serif;
   font-size: 0.6rem;
+  background: rgb(33, 121, 40);
+  color: #ffffff;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: rgb(45, 160, 55);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+small.error-msg {
+  color: #ff6b6b;
+  font-size: 0.65rem;
 }

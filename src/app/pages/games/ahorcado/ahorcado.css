@@ -2,9 +2,39 @@
   display: block;
   width: 100%;
   min-height: 100vh;
+  font-family: sans-serif;
+}
+
+.lobby {
+  width: 100%;
+  height: calc(100vh - 120px);
+  background: rgb(231, 128, 64);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-play {
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  font-family: 'Press Start 2P', sans-serif;
+  background: black;
+  border: none;
+  color: white;
+  cursor: pointer;
+  width: 200px;
+  height: 80px;
+}
+
+.btn-play:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.juego {
+  width: 100%;
+  min-height: calc(100vh - 120px);
   background: rgb(231, 128, 64);
   padding: 2rem;
-  font-family: sans-serif;
 }
 
 h2 {
@@ -70,7 +100,6 @@ p {
   font-weight: bold;
   text-align: center;
   margin-bottom: 1rem;
-  font-family: sans-serif;
 }
 
 .resultado.gano {
@@ -81,9 +110,14 @@ p {
   color: red;
 }
 
+.botones-juego {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
 button.reiniciar {
   display: block;
-  margin: 0 auto;
   padding: 0.5rem 1.5rem;
   border: none;
   border-radius: 6px;

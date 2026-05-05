@@ -1,27 +1,45 @@
 <form [formGroup]="formulario" (ngSubmit)="accion()" id="carta-datos">
+
   <div>
-    <input type="email" name="email" formControlName="email" placeholder="Email" />
-    @if (formulario.get('email')?.touched && formulario.get('email')?.hasError('email')) {
-      <small>Email inválido</small>
+    <input
+      type="email"
+      formControlName="email"
+      placeholder="Email"
+    />
+    @if (formulario.get('email')?.touched) {
+      @if (formulario.get('email')?.hasError('required')) {
+        <small class="error-msg">El email es obligatorio</small>
+      } @else if (formulario.get('email')?.hasError('email')) {
+        <small class="error-msg">El formato del email es inválido</small>
+      }
     }
   </div>
+
   <div>
-    <input type="password" name="password" formControlName="password" placeholder="Password" />
-    @if (formulario.get('password')?.touched && formulario.get('password')?.hasError('minlength')) {
-      <small>Mínimo 6 caracteres</small>
+    <input
+      type="password"
+      formControlName="password"
+      placeholder="Password"
+    />
+    @if (formulario.get('password')?.touched) {
+      @if (formulario.get('password')?.hasError('required')) {
+        <small class="error-msg">La contraseña es obligatoria</small>
+      } @else if (formulario.get('password')?.hasError('minlength')) {
+        <small class="error-msg">Mínimo 6 caracteres</small>
+      }
     }
   </div>
 
   @if (errorMensaje()) {
-    <small style="color: red">{{ errorMensaje() }}</small>
+    <small class="error-msg">{{ errorMensaje() }}</small>
   }
 
   <div id="botones">
     <button type="submit" [disabled]="!formulario.valid">Loguearse</button>
     <div id="botonesExtra">
       @for (usuario of usuariosRapidos; track usuario.email) {
-        <button type="button" (click)="loginRapido(usuario)">Inicio Rápido</button>
-      }
+<button type="button" (click)="loginRapido(usuario)">{{ usuario.nombre }}</button>      }
     </div>
   </div>
+
 </form>

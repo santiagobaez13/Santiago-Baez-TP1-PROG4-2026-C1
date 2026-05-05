@@ -1,28 +1,41 @@
-<h2>Ahorcado</h2>
-<p>Errores: {{ errores }} / {{ maxErrores }}</p>
-
-<div class="palabra">
-  @for (letra of palabra.split(''); track $index) {
-    <span>{{ letrasAdivinadas.includes(letra) ? letra : '_' }}</span>
-  }
-</div>
-
-@if (estado === 'jugando') {
-  <div class="abecedario">
-    @for (letra of abecedario; track letra) {
-      <button (click)="elegirLetra(letra)" [disabled]="letraUsada(letra)">
-        {{ letra }}
-      </button>
-    }
+@if (vista === 'lobby') {
+  <div class="lobby">
+    <button class="btn-play" (click)="iniciarJuego()">PLAY</button>
   </div>
 }
 
+@if (vista === 'juego') {
+  <div class="juego">
+    <h2>Ahorcado</h2>
+    <p>Errores: {{ errores }} / {{ maxErrores }}</p>
+
+    <div class="palabra">
+      @for (letra of palabra.split(''); track $index) {
+        <span>{{ letrasAdivinadas.includes(letra) ? letra : '_' }}</span>
+      }
+    </div>
+
+    @if (estado === 'jugando') {
+      <div class="abecedario">
+        @for (letra of abecedario; track letra) {
+          <button (click)="elegirLetra(letra)" [disabled]="letraUsada(letra)">
+            {{ letra }}
+          </button>
+        }
+      </div>
+    }
 @if (estado === 'gano') {
   <p class="resultado gano">¡Ganaste! Puntaje: {{ puntaje }}</p>
+  <div class="botones-juego">
+    <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
+  </div>
 }
 
 @if (estado === 'perdio') {
   <p class="resultado perdio">Perdiste. La palabra era: {{ palabra }}</p>
+  <div class="botones-juego">
+    <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
+  </div>
 }
-
-<button class="reiniciar" (click)="reiniciar()">Reiniciar</button>
+  </div>
+}

@@ -23,7 +23,10 @@
     @if (authS.usuarioActual()) {
       <app-chat />
     } @else {
-      <p>Debés loguearte para chatear</p>
+      <div id="chat-no-auth">
+        <p>Debés loguearte para chatear</p>
+        <button routerLink="/login" (click)="toggleChat()">Login</button>
+      </div>
     }
   </div>
 }

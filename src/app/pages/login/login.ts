@@ -13,10 +13,11 @@ export class Login {
   authService = inject(AuthService);
   errorMensaje = signal<string | null>(null);
 
-  usuariosRapidos = [
-    { email: 'test@gmail.com', password: '123456' },
-  ];
-
+usuariosRapidos = [
+  { email: 'test@gmail.com', password: '123456', nombre: 'Admin' },
+  { email: 'mod@gmail.com', password: '123456', nombre: 'Mod' },
+  { email: 'vip@gmail.com', password: '123456', nombre: 'Vip' },
+];
   formulario = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),

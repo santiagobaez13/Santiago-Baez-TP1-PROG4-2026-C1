@@ -1,26 +1,62 @@
 <form [formGroup]="formulario" (ngSubmit)="accion()" id="carta-datos">
+
   <div>
     <input type="text" formControlName="nombre" placeholder="Nombre" />
+    @if (formulario.get('nombre')?.touched) {
+      @if (formulario.get('nombre')?.hasError('required')) {
+        <small class="error-msg">El nombre es obligatorio</small>
+      }
+    }
   </div>
+
   <div>
     <input type="text" formControlName="apellido" placeholder="Apellido" />
+    @if (formulario.get('apellido')?.touched) {
+      @if (formulario.get('apellido')?.hasError('required')) {
+        <small class="error-msg">El apellido es obligatorio</small>
+      }
+    }
   </div>
+
   <div>
     <input type="number" formControlName="edad" placeholder="Edad" />
+    @if (formulario.get('edad')?.touched) {
+      @if (formulario.get('edad')?.hasError('required')) {
+        <small class="error-msg">La edad es obligatoria</small>
+      } @else if (formulario.get('edad')?.hasError('min')) {
+        <small class="error-msg">Edad mínima 1</small>
+      } @else if (formulario.get('edad')?.hasError('max')) {
+        <small class="error-msg">Edad máxima 120</small>
+      }
+    }
   </div>
+
   <div>
     <input type="email" formControlName="email" placeholder="Email" />
+    @if (formulario.get('email')?.touched) {
+      @if (formulario.get('email')?.hasError('required')) {
+        <small class="error-msg">El email es obligatorio</small>
+      } @else if (formulario.get('email')?.hasError('email')) {
+        <small class="error-msg">El formato del email es inválido</small>
+      }
+    }
   </div>
+
   <div>
     <input type="password" formControlName="password" placeholder="Password" />
-    @if (formulario.get('password')?.touched && formulario.get('password')?.hasError('minlength')) {
-      <small>Mínimo 6 caracteres</small>
+    @if (formulario.get('password')?.touched) {
+      @if (formulario.get('password')?.hasError('required')) {
+        <small class="error-msg">La contraseña es obligatoria</small>
+      } @else if (formulario.get('password')?.hasError('minlength')) {
+        <small class="error-msg">Mínimo 6 caracteres</small>
+      }
     }
   </div>
 
   @if (errorMensaje()) {
-    <small style="color: red">{{ errorMensaje() }}</small>
+    <small class="error-msg">{{ errorMensaje() }}</small>
   }
 
   <button [disabled]="!formulario.valid">Registrarse</button>
+
 </form>

@@ -11,8 +11,8 @@ import { PartidasService } from '../../../services/partida.service';
 export class Ahorcado implements OnInit {
 
   partidasS = inject(PartidasService);
-
-  palabras: string[] = ['angular', 'programacion', 'computadora', 'javascript', 'teclado'];
+  vista: string = 'lobby';
+  palabras: string[] = ['angular', 'programacion4', 'computadora', 'teclado', 'monitor', 'mouse', 'desarrollo', 'software', 'hardware'];
   palabra: string = '';
   letrasAdivinadas: string[] = [];
   errores: number = 0;
@@ -23,9 +23,11 @@ export class Ahorcado implements OnInit {
   tiempoInicio: number = 0;
 
   ngOnInit() {
-    this.reiniciar();
   }
-
+  iniciarJuego() {
+    this.reiniciar();
+    this.vista = 'juego';
+  }
   reiniciar() {
     this.palabra = this.palabras[Math.floor(Math.random() * this.palabras.length)];
     this.letrasAdivinadas = [];
@@ -80,5 +82,9 @@ export class Ahorcado implements OnInit {
 
   letraUsada(letra: string): boolean {
     return this.letrasAdivinadas.includes(letra);
+  }
+
+  volverALobby() {
+    this.vista = 'lobby';
   }
 }
