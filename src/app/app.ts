@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { AuthService } from './auth/auth.service';
 import { Chat } from './chat/chat';
+import { HeroService } from './services/hero.service'; // ← agregá el import
 
 @Component({
   selector: 'app-root',
@@ -12,8 +13,13 @@ import { Chat } from './chat/chat';
 export class App {
   protected readonly title = signal('SantiagoBaezl-TP1-PROG4-2026-C1');
   authS = inject(AuthService);
+  heroService = inject(HeroService); 
   chatAbierto = signal(false);
   dropdownAbierto = signal(false);
+
+  constructor() {
+    this.heroService.precargar(); 
+  }
 
   toggleChat() { 
     this.chatAbierto.update(v => !v); 

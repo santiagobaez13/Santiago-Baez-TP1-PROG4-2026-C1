@@ -1,20 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PartidasService } from '../../../services/partida.service';
-
-interface Heroe {
-  id: number;
-  name: string;
-  images: { sm: string; md: string };
-  biography: { publisher: string };
-  appearance: { race: string };
-  powerstats: { intelligence: number; strength: number; speed: number };
-}
+import { HeroService, Heroe } from '../../../services/hero.service'; // ← importás el servicio y la interfaz
 
 interface Pregunta {
-  tipo: 'imagen' | 'editorial' | 'raza';
+  tipo: 'imagen' | 'editorial';
   enunciado: string;
-  imagen?: string;
+  imagen: string;
   opciones: string[];
   respuestaCorrecta: string;
 }
@@ -28,9 +20,10 @@ interface Pregunta {
 export class Preguntados implements OnInit {
 
   partidasS = inject(PartidasService);
+  heroService = inject(HeroService); // ← inyectás el servicio
 
   vista: string = 'lobby';
-  heroes: Heroe[] = [];
+  heroes: Heroe[] = []; // ← la interfaz ahora viene del servicio
   preguntas: Pregunta[] = [];
   preguntaActual: number = 0;
   respuestaSeleccionada: string = '';
@@ -41,11 +34,16 @@ export class Preguntados implements OnInit {
   cargando: boolean = false;
   totalPreguntas: number = 10;
 
-  ngOnInit() {}
+  ngOnInit() {
+    // Solo se asegura de que esté cargando; si App ya llamó precargar(), esto es instantáneo
+    this.heroService.getHeroes();
+  }
 
   async iniciarJuego() {
     this.cargando = true;
-    await this.cargarHeroes();
+    this.heroes = await this.heroService.getHeroes(); // ← instantáneo si ya estaba en caché
+    this.cargando = false;
+
     this.generarPreguntas();
     this.preguntaActual = 0;
     this.aciertos = 0;
@@ -53,19 +51,10 @@ export class Preguntados implements OnInit {
     this.estado = 'jugando';
     this.respuestaSeleccionada = '';
     this.tiempoInicio = Date.now();
-    this.cargando = false;
     this.vista = 'juego';
   }
 
-  async cargarHeroes() {
-    const response = await fetch('https://akabab.github.io/superhero-api/api/all.json');
-    const todos: Heroe[] = await response.json();
-    // Solo los que tienen imagen y editorial conocida
-    this.heroes = todos.filter(h =>
-      h.images?.md &&
-      (h.biography?.publisher === 'Marvel Comics' || h.biography?.publisher === 'DC Comics')
-    );
-  }
+  // ← cargarHeroes() eliminado, lo maneja el servicio
 
   aleatorio(arr: any[], cantidad: number): any[] {
     return [...arr].sort(() => Math.random() - 0.5).slice(0, cantidad);
@@ -74,7 +63,6 @@ export class Preguntados implements OnInit {
   generarPreguntas() {
     const seleccionados = this.aleatorio(this.heroes, this.totalPreguntas);
     this.preguntas = seleccionados.map((heroe, i) => {
-      // Alternar tipos de preguntas
       if (i % 2 === 0) {
         return this.preguntaImagen(heroe);
       } else {
@@ -83,41 +71,34 @@ export class Preguntados implements OnInit {
     });
   }
 
-  preguntaImagen(heroe: Heroe): Pregunta {
-    const incorrectos = this.aleatorio(
-      this.heroes.filter(h => h.id !== heroe.id), 3
-    ).map(h => h.name);
+preguntaImagen(heroe: Heroe): Pregunta {
+  const incorrectos = this.aleatorio(
+    this.heroes.filter(h => h.id !== heroe.id), 3
+  ).map(h => h.name);
 
-    const opciones = this.aleatorio([heroe.name, ...incorrectos], 4);
+  return {
+    tipo: 'imagen',
+    enunciado: '¿Quién es este personaje?',
+    imagen: heroe.images.md,        // ← antes era heroe.image
+    opciones: this.aleatorio([heroe.name, ...incorrectos], 4),
+    respuestaCorrecta: heroe.name
+  };
+}
 
-    return {
-      tipo: 'imagen',
-      enunciado: '¿Quién es este personaje?',
-      imagen: heroe.images.md,
-      opciones,
-      respuestaCorrecta: heroe.name
-    };
-  }
-
-  preguntaEditorial(heroe: Heroe): Pregunta {
-    const editorial = heroe.biography.publisher;
-    const opciones = ['Marvel Comics', 'DC Comics'];
-
-    return {
-      tipo: 'editorial',
-      enunciado: `¿A qué editorial pertenece ${heroe.name}?`,
-      imagen: heroe.images.md,
-      opciones,
-      respuestaCorrecta: editorial
-    };
-  }
-
+preguntaEditorial(heroe: Heroe): Pregunta {
+  return {
+    tipo: 'editorial',
+    enunciado: `¿A qué editorial pertenece ${heroe.name}?`,
+    imagen: heroe.images.md,        // ← antes era heroe.image
+    opciones: ['Marvel Comics', 'DC Comics'],
+    respuestaCorrecta: heroe.biography.publisher  // ← antes era heroe.publisher
+  };
+}
   seleccionarRespuesta(opcion: string) {
-    if (this.respuestaSeleccionada) return; // ya respondió
+    if (this.respuestaSeleccionada) return;
     this.respuestaSeleccionada = opcion;
 
-    const correcta = this.preguntas[this.preguntaActual].respuestaCorrecta;
-    if (opcion === correcta) {
+    if (opcion === this.preguntas[this.preguntaActual].respuestaCorrecta) {
       this.aciertos++;
       this.puntaje += 100;
     }
