@@ -1,1 +1,55 @@
-<p>preguntados works!</p>
+@if (vista === 'lobby') {
+  <div class="lobby">
+    <button class="btn-play" (click)="iniciarJuego()" [disabled]="cargando">
+      {{ cargando ? 'CARGANDO...' : 'PLAY' }}
+    </button>
+  </div>
+}
+
+@if (vista === 'juego') {
+  <div class="juego">
+    <h2>Preguntados</h2>
+    <p>Pregunta {{ preguntaActual + 1 }} / {{ totalPreguntas }} — Aciertos: {{ aciertos }}</p>
+
+    @if (pregunta) {
+      <div class="pregunta">
+        <img [src]="pregunta.imagen" [alt]="'Pregunta ' + (preguntaActual + 1)" />
+        <h3>{{ pregunta.enunciado }}</h3>
+
+        <div class="opciones">
+          @for (opcion of pregunta.opciones; track opcion) {
+            <button
+              (click)="seleccionarRespuesta(opcion)"
+              [disabled]="respuestaSeleccionada !== ''"
+              [class.correcta]="esCorrecta(opcion)"
+              [class.incorrecta]="esIncorrecta(opcion)">
+              {{ opcion }}
+            </button>
+          }
+        </div>
+
+        @if (respuestaSeleccionada) {
+          <div class="feedback">
+            @if (respuestaSeleccionada === pregunta.respuestaCorrecta) {
+              <p class="resultado gano">¡Correcto!</p>
+            } @else {
+              <p class="resultado perdio">Incorrecto. Era: {{ pregunta.respuestaCorrecta }}</p>
+            }
+            <button class="reiniciar" (click)="siguientePregunta()">
+              {{ preguntaActual < totalPreguntas - 1 ? 'Siguiente' : 'Ver resultado' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
+
+@if (vista === 'juego' && estado === 'finalizado') {
+  <div class="juego">
+    <h2>¡Partida terminada!</h2>
+    <p>Aciertos: {{ aciertos }} / {{ totalPreguntas }}</p>
+    <p>Puntaje: {{ puntaje }}</p>
+    <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
+  </div>
+}

@@ -6,32 +6,31 @@ import { ErrorPage } from './pages/error/error';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
 import { authGuard } from './auth/guards/auth-guard';
+import { guestGuard } from './auth/guards/guest-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+
+  // Siempre se puede entrar
   { path: 'home', component: Home },
-  { path: 'login', component: Login },
-  { path: 'registro', component: Register },
   { path: 'quien-soy', component: AboutMe },
-  { path: 'auth', children: authRoutes },
- { 
-  path: 'games/ahorcado', 
-  loadComponent: () => import('./pages/games/ahorcado/ahorcado').then(c => c.Ahorcado),
-  canActivate: [authGuard] 
-},
-{ 
-  path: 'games/mayor-o-menor', 
-  loadComponent: () => import('./pages/games/mayor-o-menor/mayor-o-menor').then(c => c.MayorOMenor),
-  canActivate: [authGuard] 
-},
-{ 
-  path: 'games/preguntados', 
-  loadComponent: () => import('./pages/games/preguntados/preguntados').then(c => c.Preguntados),
-  canActivate: [authGuard] 
-},
-{ 
-  path: 'games/brainrot-tycoon', 
-  loadComponent: () => import('./pages/games/brainrot-tycoon/brainrot-tycoon').then(c => c.BrainrotTycoon),
-  canActivate: [authGuard] 
-},
-];  
+
+  // Solo si NO estás logueado
+  { path: 'login',    component: Login,    canActivate: [guestGuard] },
+  { path: 'registro', component: Register, canActivate: [guestGuard] },
+
+  // Solo si estas logueado
+  {
+    path: 'games',
+    canActivate: [authGuard],
+    children: [
+      { path: 'ahorcado',        loadComponent: () => import('./pages/games/ahorcado/ahorcado').then(c => c.Ahorcado) },
+      { path: 'mayor-o-menor',   loadComponent: () => import('./pages/games/mayor-o-menor/mayor-o-menor').then(c => c.MayorOMenor) },
+      { path: 'preguntados',     loadComponent: () => import('./pages/games/preguntados/preguntados').then(c => c.Preguntados) },
+      { path: 'brainrot-tycoon', loadComponent: () => import('./pages/games/brainrot-tycoon/brainrot-tycoon').then(c => c.BrainrotTycoon) },
+    ]
+  },
+
+  // Cualquier ruta que no existe
+  { path: '**', component: ErrorPage },
+];

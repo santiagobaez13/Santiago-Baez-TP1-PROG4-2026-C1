@@ -71,6 +71,6 @@ async loguear({ email, password }: ILogin): Promise<string | null> {
  async cerrarSesion() {
   await this.supabase.auth.signOut();
   this.usuarioActual.set(null);
-  this.router.navigateByUrl('/auth/home');
+  this.router.navigateByUrl('/home');
 }
 }
