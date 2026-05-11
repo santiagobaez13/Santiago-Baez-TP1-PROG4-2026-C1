@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BrainrotTycoon } from './brainrot-tycoon';
+import { BrainrotShop } from './brainrot-shop';
 
-describe('BrainrotTycoon', () => {
-  let component: BrainrotTycoon;
-  let fixture: ComponentFixture<BrainrotTycoon>;
+describe('BrainrotShop', () => {
+  let component: BrainrotShop;
+  let fixture: ComponentFixture<BrainrotShop>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BrainrotTycoon],
+      imports: [BrainrotShop],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(BrainrotTycoon);
+    fixture = TestBed.createComponent(BrainrotShop);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

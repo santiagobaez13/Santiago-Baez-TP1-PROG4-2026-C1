@@ -27,7 +27,7 @@ export const routes: Routes = [
       { path: 'ahorcado',        loadComponent: () => import('./pages/games/ahorcado/ahorcado').then(c => c.Ahorcado) },
       { path: 'mayor-o-menor',   loadComponent: () => import('./pages/games/mayor-o-menor/mayor-o-menor').then(c => c.MayorOMenor) },
       { path: 'preguntados',     loadComponent: () => import('./pages/games/preguntados/preguntados').then(c => c.Preguntados) },
-      { path: 'brainrot-tycoon', loadComponent: () => import('./pages/games/brainrot-tycoon/brainrot-tycoon').then(c => c.BrainrotTycoon) },
+      { path: 'brainrot-shop', loadComponent: () => import('./pages/games/brainrot-shop/brainrot-shop').then(c => c.BrainrotShop) },
     ]
   },
 

@@ -1,31 +1,31 @@
-@if (vista === 'lobby') {
+@if (vista() === 'lobby') {
   <div class="lobby">
     <button class="btn-play" (click)="iniciarJuego()">PLAY</button>
   </div>
 }
 
-@if (vista === 'juego') {
+@if (vista() === 'juego') {
   <div class="mesa">
-    <p class="score">SCORE: {{ puntaje }}</p>
+    <p class="score">SCORE: {{ puntaje() }}</p>
 
-    @if (cartaActual) {
+    @if (cartaActual()) {
       <div class="centro">
         <div class="carta-container">
-          <img [src]="cartaActual.nombre + '.png'" [alt]="cartaActual.nombre" class="carta" />
+          <img [src]="cartaActual()!.nombre + '.png'" [alt]="cartaActual()!.nombre" class="carta" />
         </div>
         <div class="acciones">
           <p class="subtitulo">La siguiente carta es</p>
-          @if (resultado) {
-            <p class="resultado-turno">{{ resultado }}</p>
+          @if (resultado()) {
+            <p class="resultado-turno">{{ resultado() }}</p>
           }
-          @if (estado === 'jugando') {
+          @if (estado() === 'jugando') {
             <button class="btn-mayor" (click)="elegir('mayor')">MAYOR ↑</button>
             <button class="btn-menor" (click)="elegir('menor')">MENOR ↓</button>
           }
-          @if (estado === 'terminado') {
+          @if (estado() === 'terminado') {
             <p class="fin">Juego terminado</p>
-            <p>Acertadas: {{ acertadas }} / {{ mazo.length - 1 }}</p>
-            <p>Puntaje: {{ puntaje }}</p>
+            <p>Acertadas: {{ acertadas() }} / {{ mazo().length - 1 }}</p>
+            <p>Puntaje: {{ puntaje() }}</p>
             <button class="btn-volver" (click)="volverALobby()">Volver</button>
           }
         </div>

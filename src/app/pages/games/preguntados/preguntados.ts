@@ -1,7 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { firstValueFrom } from 'rxjs';
 import { PartidasService } from '../../../services/partida.service';
-import { HeroService, Heroe } from '../../../services/hero.service'; // ← importás el servicio y la interfaz
+import { HeroService, Heroe } from '../../../services/hero.service';
 
 interface Pregunta {
   tipo: 'imagen' | 'editorial';
@@ -20,10 +21,10 @@ interface Pregunta {
 export class Preguntados implements OnInit {
 
   partidasS = inject(PartidasService);
-  heroService = inject(HeroService); // ← inyectás el servicio
+  heroService = inject(HeroService);
 
   vista: string = 'lobby';
-  heroes: Heroe[] = []; // ← la interfaz ahora viene del servicio
+  heroes: Heroe[] = [];
   preguntas: Pregunta[] = [];
   preguntaActual: number = 0;
   respuestaSeleccionada: string = '';
@@ -35,14 +36,14 @@ export class Preguntados implements OnInit {
   totalPreguntas: number = 10;
 
   ngOnInit() {
-    // Solo se asegura de que esté cargando; si App ya llamó precargar(), esto es instantáneo
-    this.heroService.getHeroes();
+    this.heroService.cargarHeroes();
   }
 
   async iniciarJuego() {
-    this.cargando = true;
-    this.heroes = await this.heroService.getHeroes(); // ← instantáneo si ya estaba en caché
-    this.cargando = false;
+  this.cargando = true;
+  this.heroService.cargarHeroes(); 
+  this.heroes = this.heroService.heroes(); 
+  this.cargando = false;
 
     this.generarPreguntas();
     this.preguntaActual = 0;
@@ -53,8 +54,6 @@ export class Preguntados implements OnInit {
     this.tiempoInicio = Date.now();
     this.vista = 'juego';
   }
-
-  // ← cargarHeroes() eliminado, lo maneja el servicio
 
   aleatorio(arr: any[], cantidad: number): any[] {
     return [...arr].sort(() => Math.random() - 0.5).slice(0, cantidad);
@@ -71,29 +70,30 @@ export class Preguntados implements OnInit {
     });
   }
 
-preguntaImagen(heroe: Heroe): Pregunta {
-  const incorrectos = this.aleatorio(
-    this.heroes.filter(h => h.id !== heroe.id), 3
-  ).map(h => h.name);
+  preguntaImagen(heroe: Heroe): Pregunta {
+    const incorrectos = this.aleatorio(
+      this.heroes.filter(h => h.id !== heroe.id), 3
+    ).map(h => h.name);
 
-  return {
-    tipo: 'imagen',
-    enunciado: '¿Quién es este personaje?',
-    imagen: heroe.images.md,        // ← antes era heroe.image
-    opciones: this.aleatorio([heroe.name, ...incorrectos], 4),
-    respuestaCorrecta: heroe.name
-  };
-}
+    return {
+      tipo: 'imagen',
+      enunciado: '¿Quién es este personaje?',
+      imagen: heroe.images.md,
+      opciones: this.aleatorio([heroe.name, ...incorrectos], 4),
+      respuestaCorrecta: heroe.name
+    };
+  }
 
-preguntaEditorial(heroe: Heroe): Pregunta {
-  return {
-    tipo: 'editorial',
-    enunciado: `¿A qué editorial pertenece ${heroe.name}?`,
-    imagen: heroe.images.md,        // ← antes era heroe.image
-    opciones: ['Marvel Comics', 'DC Comics'],
-    respuestaCorrecta: heroe.biography.publisher  // ← antes era heroe.publisher
-  };
-}
+  preguntaEditorial(heroe: Heroe): Pregunta {
+    return {
+      tipo: 'editorial',
+      enunciado: `¿A qué editorial pertenece ${heroe.name}?`,
+      imagen: heroe.images.md,
+      opciones: ['Marvel Comics', 'DC Comics'],
+      respuestaCorrecta: heroe.biography.publisher
+    };
+  }
+
   seleccionarRespuesta(opcion: string) {
     if (this.respuestaSeleccionada) return;
     this.respuestaSeleccionada = opcion;

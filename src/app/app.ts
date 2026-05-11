@@ -18,7 +18,8 @@ export class App {
   dropdownAbierto = signal(false);
 
   constructor() {
-    this.heroService.precargar(); 
+    this.heroService.cargarHeroes();
+
   }
 
   toggleChat() { 

@@ -1,0 +1,111 @@
+@if (vista() === 'lobby') {
+  <div class="lobby">
+    <p class="lobby-subtitulo"> ⚠️ Advertencia: puede causar pérdida de neuronas</p>
+    <div class="reglas">
+      <p> REGLAS </p>
+      <ul>
+        <li> Compra brainrots con tu oro</li>
+        <li> Juntá 3 iguales → suben de estrella</li>
+        <li> Más estrellas = más puntos</li>
+        <li> Tenés 60 segundos. No te quedes mirando.</li>
+      </ul>
+    </div>
+    <button (click)="iniciarJuego()">JUGAR 🚀</button>
+  </div>
+}
+
+@if (vista() === 'juego') {
+  <div class="juego">
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">TIEMPO</span>
+        <span class="hud-valor tiempo-{{ colorTiempo() }}">{{ tiempoRestante() }}s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ORO</span>
+        <span class="hud-valor">💰 {{ oro() }}</span>
+      </div>
+      <div class="hud-item hud-puntaje">
+        <span class="hud-label">PUNTOS</span>
+        <span class="hud-valor">🏆 {{ puntaje() }}</span>
+      </div>
+    </div>
+
+    <div class="barra-tiempo-wrap">
+      <div class="barra-tiempo {{ colorTiempo() }}" [style.width.%]="(tiempoRestante() / 60) * 100"></div>
+    </div>
+
+    <div class="contenido">
+      <div class="columna-juego">
+
+        <div class="tablero">
+          <p class="seccion-titulo">Tablero ({{ tablero().length }}/{{ maxSlots }})</p>
+          <div class="slots">
+            @for (slot of tablero(); track slot.uid) {
+              <div class="slot rareza-{{ slot.brainrot.rareza }}" [class.fusion]="slot.uid === uidFusion()">
+                <span class="slot-puntos-badge">{{ slot.brainrot.puntos }}pts</span>
+                @if (slot.brainrot.imagen.startsWith('brainrots/')) {
+                  <img [src]="slot.brainrot.imagen" [alt]="slot.brainrot.nombre">
+                } @else {
+                  <span class="emoji">{{ slot.brainrot.imagen }}</span>
+                }
+                <span class="estrellas estrella-{{ slot.estrellas }}">
+                  @for (e of getEstrellas(slot.estrellas); track $index) {★}
+                </span>
+                <span class="slot-nombre">{{ slot.brainrot.nombre }}</span>
+                <button class="btn-vender" (click)="vender(slot)">
+                  -{{ puntosAlVender(slot) }}pts / +{{ oroAlVender(slot) }}💰
+                </button>
+              </div>
+            }
+            @for (v of slotsVacios(); track $index) {
+              <div class="slot vacio">—</div>
+            }
+          </div>
+        </div>
+
+        <div class="tienda">
+          <div class="tienda-header">
+            <p class="seccion-titulo">Tienda</p>
+            <button class="btn-reroll" (click)="reroll()" [disabled]="oro() < 2">🔄 Reroll (2💰)</button>
+          </div>
+          <div class="tienda-items">
+            @for (item of tienda(); track $index) {
+              <div class="tienda-card rareza-{{ item.rareza }}">
+                @if (item.imagen.startsWith('brainrots/')) {
+                  <img [src]="item.imagen" [alt]="item.nombre">
+                } @else {
+                  <span class="emoji">{{ item.imagen }}</span>
+                }
+                <span class="card-nombre">{{ item.nombre }}</span>
+                <span class="card-puntos">+{{ item.puntos }} pts</span>
+                <span class="card-costo">💰 {{ item.costo }}</span>
+                <button class="btn-comprar" (click)="comprar(item, $index)" [disabled]="oro() < item.costo || tablero().length >= maxSlots">
+                  Comprar
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel-lateral">
+        <div class="puntaje-grande">
+          <span class="puntaje-numero">{{ puntaje() }}</span>
+          <span class="puntaje-label">PUNTOS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+@if (vista() === 'resultado') {
+  <div class="resultado">
+    <h2>¡Tiempo!</h2>
+    <p class="resultado-numero">{{ puntaje() }}</p>
+    <p class="resultado-label">PUNTOS</p>
+    <p>Oro sobrante: {{ oro() }}</p>
+    <button (click)="volverALobby()">Volver al menú</button>
+  </div>
+}
