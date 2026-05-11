@@ -96,18 +96,20 @@ footer {
   border-top: 1px solid #222;
 }
 
-#chat-flotante {
+#btn-chat-flotante {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  width: 350px;
-  height: 500px;
-  background: #1a1a1a;
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  overflow: hidden;
-  z-index: 999;
-  border: 1px solid #333;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #f5c518;
+  color: #000;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 998;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
 }
 #chat-no-auth {
   display: flex;
@@ -136,4 +138,10 @@ footer {
 
 #chat-no-auth button:hover {
   background: rgb(45, 160, 55);
+}
+
+#chat-flotante {
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
 }

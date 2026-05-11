@@ -1,6 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { firstValueFrom } from 'rxjs';
 import { PartidasService } from '../../../services/partida.service';
 import { HeroService, Heroe } from '../../../services/hero.service';
 
@@ -18,10 +17,12 @@ interface Pregunta {
   templateUrl: './preguntados.html',
   styleUrl: './preguntados.css'
 })
-export class Preguntados implements OnInit {
+export class Preguntados implements OnInit, OnDestroy {
 
   partidasS = inject(PartidasService);
   heroService = inject(HeroService);
+
+  readonly TIEMPO_POR_PREGUNTA = 15;
 
   vista: string = 'lobby';
   heroes: Heroe[] = [];
@@ -34,16 +35,20 @@ export class Preguntados implements OnInit {
   tiempoInicio: number = 0;
   cargando: boolean = false;
   totalPreguntas: number = 10;
+  tiempoPregunta: number = 15;
+
+  private tiempoPreguntaInicio = 0;
+  private intervalPregunta: any;
 
   ngOnInit() {
     this.heroService.cargarHeroes();
   }
 
   async iniciarJuego() {
-  this.cargando = true;
-  this.heroService.cargarHeroes(); 
-  this.heroes = this.heroService.heroes(); 
-  this.cargando = false;
+    this.cargando = true;
+    this.heroService.cargarHeroes();
+    this.heroes = this.heroService.heroes();
+    this.cargando = false;
 
     this.generarPreguntas();
     this.preguntaActual = 0;
@@ -53,6 +58,24 @@ export class Preguntados implements OnInit {
     this.respuestaSeleccionada = '';
     this.tiempoInicio = Date.now();
     this.vista = 'juego';
+    this.iniciarTimerPregunta();
+  }
+
+  iniciarTimerPregunta() {
+    clearInterval(this.intervalPregunta);
+    this.tiempoPreguntaInicio = Date.now();
+    this.tiempoPregunta = this.TIEMPO_POR_PREGUNTA;
+
+    this.intervalPregunta = setInterval(() => {
+      const transcurrido = Math.floor((Date.now() - this.tiempoPreguntaInicio) / 1000);
+      this.tiempoPregunta = Math.max(0, this.TIEMPO_POR_PREGUNTA - transcurrido);
+
+      if (this.tiempoPregunta <= 0) {
+        clearInterval(this.intervalPregunta);
+        this.respuestaSeleccionada = '__timeout__';
+        setTimeout(() => this.siguientePregunta(), 1000);
+      }
+    }, 200);
   }
 
   aleatorio(arr: any[], cantidad: number): any[] {
@@ -62,11 +85,8 @@ export class Preguntados implements OnInit {
   generarPreguntas() {
     const seleccionados = this.aleatorio(this.heroes, this.totalPreguntas);
     this.preguntas = seleccionados.map((heroe, i) => {
-      if (i % 2 === 0) {
-        return this.preguntaImagen(heroe);
-      } else {
-        return this.preguntaEditorial(heroe);
-      }
+      if (i % 2 === 0) return this.preguntaImagen(heroe);
+      else return this.preguntaEditorial(heroe);
     });
   }
 
@@ -74,7 +94,6 @@ export class Preguntados implements OnInit {
     const incorrectos = this.aleatorio(
       this.heroes.filter(h => h.id !== heroe.id), 3
     ).map(h => h.name);
-
     return {
       tipo: 'imagen',
       enunciado: '¿Quién es este personaje?',
@@ -96,11 +115,14 @@ export class Preguntados implements OnInit {
 
   seleccionarRespuesta(opcion: string) {
     if (this.respuestaSeleccionada) return;
+    clearInterval(this.intervalPregunta);
     this.respuestaSeleccionada = opcion;
 
     if (opcion === this.preguntas[this.preguntaActual].respuestaCorrecta) {
+      const tiempoUsado = (Date.now() - this.tiempoPreguntaInicio) / 1000;
+      const puntos = Math.max(10, Math.floor(100 * (1 - tiempoUsado / this.TIEMPO_POR_PREGUNTA)));
       this.aciertos++;
-      this.puntaje += 100;
+      this.puntaje += puntos;
     }
   }
 
@@ -108,6 +130,7 @@ export class Preguntados implements OnInit {
     this.respuestaSeleccionada = '';
     if (this.preguntaActual < this.totalPreguntas - 1) {
       this.preguntaActual++;
+      this.iniciarTimerPregunta();
     } else {
       this.estado = 'finalizado';
       this.guardar();
@@ -115,6 +138,7 @@ export class Preguntados implements OnInit {
   }
 
   async guardar() {
+    clearInterval(this.intervalPregunta);
     const duracion = Math.floor((Date.now() - this.tiempoInicio) / 1000);
     await this.partidasS.guardarPartida(
       'preguntados',
@@ -142,6 +166,11 @@ export class Preguntados implements OnInit {
   }
 
   volverALobby() {
+    clearInterval(this.intervalPregunta);
     this.vista = 'lobby';
+  }
+
+  ngOnDestroy() {
+    clearInterval(this.intervalPregunta);
   }
 }

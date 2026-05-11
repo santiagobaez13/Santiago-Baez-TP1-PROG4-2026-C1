@@ -1,0 +1,53 @@
+
+<div class="ranking-page">
+
+  <h1> Tabla de Clasificación</h1>
+
+  <div class="tabs">
+    @for (juego of juegos; track juego) {
+      <button
+        class="tab"
+        [class.activo]="juegoActivo() === juego"
+        (click)="seleccionarJuego(juego)">
+        {{ juegoNombres[juego] }}
+      </button>
+    }
+  </div>
+
+  <div class="tabla-container">
+
+    @if (cargando()) {
+      <p class="cargando">Cargando...</p>
+    } @else if (ranking().length === 0) {
+      <p class="vacio">No hay partidas registradas todavía.</p>
+    } @else {
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Jugador</th>
+            <th>Puntaje</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (partida of ranking(); track $index) {
+            <tr [class.top1]="$index === 0" [class.top2]="$index === 1" [class.top3]="$index === 2">
+              <td class="posicion">
+                @if ($index === 0) { 🥇 }
+                @else if ($index === 1) { 🥈 }
+                @else if ($index === 2) { 🥉 }
+                @else { {{ $index + 1 }} }
+              </td>
+              <td>{{ partida.usuario_nombre }}</td>
+              <td class="puntaje">{{ partida.puntaje }}</td>
+              <td class="fecha">{{ partida.created_at | date:'dd/MM/yyyy' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+  </div>
+
+</div>

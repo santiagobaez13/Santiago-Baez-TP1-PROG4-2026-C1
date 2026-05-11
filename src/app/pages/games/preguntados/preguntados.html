@@ -10,6 +10,7 @@
   <div class="juego">
     <h2>Preguntados</h2>
     <p>Pregunta {{ preguntaActual + 1 }} / {{ totalPreguntas }} — Aciertos: {{ aciertos }}</p>
+    <p class="timer" [class.urgente]="tiempoPregunta <= 5">⏱️ {{ tiempoPregunta }}s</p>
 
     @if (pregunta) {
       <div class="pregunta">
@@ -32,6 +33,8 @@
           <div class="feedback">
             @if (respuestaSeleccionada === pregunta.respuestaCorrecta) {
               <p class="resultado gano">¡Correcto!</p>
+            } @else if (respuestaSeleccionada === '__timeout__') {
+              <p class="resultado perdio">¡Tiempo! Era: {{ pregunta.respuestaCorrecta }}</p>
             } @else {
               <p class="resultado perdio">Incorrecto. Era: {{ pregunta.respuestaCorrecta }}</p>
             }

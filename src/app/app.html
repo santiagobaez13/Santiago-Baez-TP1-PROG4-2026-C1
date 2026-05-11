@@ -2,7 +2,7 @@
   <nav>
     <button routerLink="/home" routerLinkActive="activo">Home</button>
     <button routerLink="/quien-soy" routerLinkActive="activo">Quién Soy</button>
-    <button (click)="toggleChat()">Chat</button>
+    <button routerLink="/ranking" routerLinkActive="activo">Ranking</button>
     @if (authS.usuarioActual()) {
       <div id="usuario-menu">
         <span (click)="toggleDropdown()">{{ authS.usuarioActual()?.user_metadata?.['nombre'] }}</span>
@@ -15,9 +15,11 @@
     }
   </nav>
 </header>
+
 <main>
   <router-outlet />
 </main>
+
 @if (chatAbierto()) {
   <div id="chat-flotante">
     @if (authS.usuarioActual()) {
@@ -30,5 +32,7 @@
     }
   </div>
 }
+
+<button id="btn-chat-flotante" (click)="toggleChat()">💬</button>
 
 <footer>Santiago Baez - TP°1</footer>

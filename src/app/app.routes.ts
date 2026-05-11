@@ -7,6 +7,7 @@ import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
 import { authGuard } from './auth/guards/auth-guard';
 import { guestGuard } from './auth/guards/guest-guard';
+import { Ranking } from './pages/ranking/ranking';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -18,6 +19,8 @@ export const routes: Routes = [
   // Solo si NO estás logueado
   { path: 'login',    component: Login,    canActivate: [guestGuard] },
   { path: 'registro', component: Register, canActivate: [guestGuard] },
+  { path: 'ranking', component: Ranking },
+
 
   // Solo si estas logueado
   {

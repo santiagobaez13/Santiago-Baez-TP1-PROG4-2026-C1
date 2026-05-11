@@ -7,6 +7,7 @@
 @if (vista() === 'juego') {
   <div class="mesa">
     <p class="score">SCORE: {{ puntaje() }}</p>
+    <p class="timer" [class.urgente]="tiempoCarta() <= 3">⏱️ {{ tiempoCarta() }}s</p>
 
     @if (cartaActual()) {
       <div class="centro">

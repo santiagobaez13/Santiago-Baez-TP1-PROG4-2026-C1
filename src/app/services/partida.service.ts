@@ -33,4 +33,20 @@ export class PartidasService {
       console.error('Error al guardar partida:', error.message);
     }
   }
+
+  async obtenerRanking(juego: string, limite: number = 10) {
+  const { data, error } = await this.authS.supabase
+    .from('partidas')
+    .select('usuario_nombre, puntaje, created_at')
+    .eq('juego', juego)
+    .order('puntaje', { ascending: false })
+    .limit(limite);
+
+  if (error) {
+    console.error('Error al obtener ranking:', error.message);
+    return [];
+  }
+
+  return data ?? [];
+}
 }
