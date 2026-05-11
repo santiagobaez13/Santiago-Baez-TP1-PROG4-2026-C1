@@ -1,3 +1,8 @@
+body {
+  background-image: url('/fondohome.jpg');
+  background-size: cover;
+}
+
 header {
   background-color: #111111;
   padding: 12px 32px;

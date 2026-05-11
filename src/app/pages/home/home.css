@@ -1,3 +1,24 @@
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+}
+
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/fondohome.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4);
+  z-index: 0;
+}
+
+:host > * {
+  position: relative;
+  z-index: 1;
+}
 #favicon-hero {
   width: 64px;
   height: 64px;
@@ -21,7 +42,7 @@
 
 #hero p {
   font-size: 0.85rem;
-  color: #666666;
+  color: #f4f4f4;
   max-width: 400px;
   line-height: 2;
 }

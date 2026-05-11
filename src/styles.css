@@ -3,18 +3,22 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 html {
   font-size: 20px;
 }
 body {
   font-family: "Press Start 2P", sans-serif;
-  background: linear-gradient(180deg, #1c1c1c 0%, #111111 100%);
+  background-image: url('/fondohome.jpg');
+  background-size: cover;
+  background-position: center;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   font-size: 16px;
 }
+
 app-root {
   display: flex;
   flex-direction: column;
