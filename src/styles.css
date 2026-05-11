@@ -8,7 +8,7 @@ html {
 }
 body {
   font-family: "Press Start 2P", sans-serif;
-  background-color: #0d0d0d;
+  background: linear-gradient(180deg, #1c1c1c 0%, #111111 100%);
   color: #ffffff;
   display: flex;
   flex-direction: column;

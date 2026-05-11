@@ -5,9 +5,9 @@ import { BRAINROTS, PROBABILIDADES } from './brainrot.data';
 import type { Brainrot, BrainrotTablero, Rareza } from './brainrot.data';
 
 const COPIAS_POR_RAREZA: Record<Rareza, number> = {
-  comun: 18,
-  rara: 9,
-  epica: 6,
+  comun: 24,
+  rara: 15,
+  epica: 9,
   legendaria: 3,
 };
 
@@ -39,11 +39,10 @@ export class BrainrotShop implements OnDestroy {
   partidasS = inject(PartidasService);
   private sonidoFusion = new Audio('sounds/fusion.mp3');
 
-  // Signals
   vista = signal<string>('lobby');
-  oro = signal<number>(50);
+  oro = signal<number>(60);
   puntaje = signal<number>(0);
-  tiempoRestante = signal<number>(60);
+  tiempoRestante = signal<number>(120);
   tablero = signal<BrainrotTablero[]>([]);
   tienda = signal<Brainrot[]>([]);
   uidFusion = signal<string>('');
@@ -52,14 +51,12 @@ export class BrainrotShop implements OnDestroy {
   pool = new Map<number, number>();
   private intervalTiempo: any;
 
-  // Computed — se recalcula solo cuando cambia tiempoRestante
   colorTiempo = computed(() => {
-    if (this.tiempoRestante() > 30) return 'verde';
-    if (this.tiempoRestante() > 10) return 'amarillo';
+    if (this.tiempoRestante() > 40) return 'verde';
+    if (this.tiempoRestante() > 15) return 'amarillo';
     return 'rojo';
   });
 
-  // Computed — se recalcula solo cuando cambia tablero
   slotsVacios = computed(() =>
     Array(Math.max(0, this.maxSlots - this.tablero().length)).fill(0)
   );
@@ -70,9 +67,9 @@ export class BrainrotShop implements OnDestroy {
   }
 
   iniciarJuego() {
-    this.oro.set(50);
+    this.oro.set(60);
     this.puntaje.set(0);
-    this.tiempoRestante.set(60);
+    this.tiempoRestante.set(120);
     this.tablero.set([]);
     this.uidFusion.set('');
     this.inicializarPool();
@@ -93,7 +90,7 @@ export class BrainrotShop implements OnDestroy {
       this.tiempoRestante.update(t => t - 1);
 
       if (this.tiempoRestante() % 10 === 0 && this.tiempoRestante() > 0) {
-        this.oro.update(o => o + 2);
+        this.oro.update(o => o + 5);
       }
 
       if (this.tiempoRestante() <= 0) {
@@ -104,8 +101,14 @@ export class BrainrotShop implements OnDestroy {
     }, 1000);
   }
 
+  terminarPartida() {
+    clearInterval(this.intervalTiempo);
+    this.vista.set('resultado');
+    this.guardarPartida();
+  }
+
   guardarPartida() {
-    const duracion = 60 - this.tiempoRestante();
+    const duracion = 120 - this.tiempoRestante();
     this.partidasS.guardarPartida(
       'brainrot-shop',
       'finalizo',
@@ -153,7 +156,11 @@ export class BrainrotShop implements OnDestroy {
 
     const nuevaTienda = [...this.tienda()];
     nuevaTienda.splice(index, 1);
-    this.tienda.set(nuevaTienda.length === 0 ? this.generarTiendaLocal() : nuevaTienda);
+    if (nuevaTienda.length === 0) {
+      this.generarTienda();
+    } else {
+      this.tienda.set(nuevaTienda);
+    }
 
     this.puntaje.update(p => p + brainrot.puntos);
 
@@ -165,12 +172,6 @@ export class BrainrotShop implements OnDestroy {
 
     this.tablero.update(t => [...t, nueva]);
     this.intentarFusion(brainrot.id);
-  }
-
-  // Extraído para reusar dentro de comprar()
-  private generarTiendaLocal(): Brainrot[] {
-    this.generarTienda();
-    return this.tienda();
   }
 
   vender(slot: BrainrotTablero) {
@@ -204,7 +205,7 @@ export class BrainrotShop implements OnDestroy {
 
       this.tablero.update(t => [...t.filter(b => !ids.includes(b.uid)), fusionado]);
       this.puntaje.update(p => p + BONUS_FUSION[2](de1estrella[0].brainrot.puntos));
-      this.oro.update(o => o + 4);
+      this.oro.update(o => o + ORO_VENTA[2](de1estrella[0].brainrot.costo));
       this.reproducir(this.sonidoFusion);
       this.uidFusion.set(fusionado.uid);
       setTimeout(() => this.uidFusion.set(''), 600);
@@ -226,8 +227,7 @@ export class BrainrotShop implements OnDestroy {
 
       this.tablero.update(t => [...t.filter(b => !ids.includes(b.uid)), fusionado]);
       this.puntaje.update(p => p + BONUS_FUSION[3](de2estrellas[0].brainrot.puntos));
-      this.oro.update(o => o + 10);
-      this.reproducir(this.sonidoFusion);
+      this.oro.update(o => o + ORO_VENTA[3](de2estrellas[0].brainrot.costo));      this.reproducir(this.sonidoFusion);
       this.uidFusion.set(fusionado.uid);
       setTimeout(() => this.uidFusion.set(''), 600);
       this.intentarFusion(brainrotId);
@@ -247,6 +247,7 @@ export class BrainrotShop implements OnDestroy {
   }
 
   volverALobby() {
+    clearInterval(this.intervalTiempo);
     this.vista.set('lobby');
   }
 

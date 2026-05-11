@@ -1,14 +1,15 @@
 @if (vista() === 'lobby') {
   <div class="lobby">
-    <p class="lobby-subtitulo"> ⚠️ Advertencia: puede causar pérdida de neuronas</p>
+    <p class="lobby-subtitulo">⚠️ Advertencia: puede causar pérdida de neuronas</p>
     <div class="reglas">
-      <p> REGLAS </p>
-      <ul>
-        <li> Compra brainrots con tu oro</li>
-        <li> Juntá 3 iguales → suben de estrella</li>
-        <li> Más estrellas = más puntos</li>
-        <li> Tenés 60 segundos. No te quedes mirando.</li>
-      </ul>
+        <p>REGLAS</p>
+        <ul>
+          <li>Comprá brainrots con tu oro</li>
+          <li>Juntá 3 iguales → suben de estrella ⭐</li>
+          <li>Más estrellas = más puntos al fusionar</li>
+          <li>Vendé fichas para recuperar oro y comprar mejores</li>
+          <li>Tenés 120 segundos. No te quedes mirando.</li>
+        </ul>
     </div>
     <button (click)="iniciarJuego()">JUGAR 🚀</button>
   </div>
@@ -32,7 +33,7 @@
     </div>
 
     <div class="barra-tiempo-wrap">
-      <div class="barra-tiempo {{ colorTiempo() }}" [style.width.%]="(tiempoRestante() / 60) * 100"></div>
+      <div class="barra-tiempo {{ colorTiempo() }}" [style.width.%]="(tiempoRestante() / 120) * 100"></div>
     </div>
 
     <div class="contenido">
@@ -54,7 +55,7 @@
                 </span>
                 <span class="slot-nombre">{{ slot.brainrot.nombre }}</span>
                 <button class="btn-vender" (click)="vender(slot)">
-                  -{{ puntosAlVender(slot) }}pts / +{{ oroAlVender(slot) }}💰
+                  💲
                 </button>
               </div>
             }
@@ -77,6 +78,7 @@
                 } @else {
                   <span class="emoji">{{ item.imagen }}</span>
                 }
+                <span class="card-rareza rareza-texto-{{ item.rareza }}">{{ item.rareza }}</span>
                 <span class="card-nombre">{{ item.nombre }}</span>
                 <span class="card-puntos">+{{ item.puntos }} pts</span>
                 <span class="card-costo">💰 {{ item.costo }}</span>

@@ -226,8 +226,8 @@
 }
 
 .slot img {
-  width: 90px;
-  height: 90px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -259,14 +259,17 @@
 }
 
 .btn-vender {
-  background: transparent;
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: rgba(0,0,0,0.7);
   color: #ef4444;
   border: 1px solid #ef4444;
   border-radius: 3px;
-  font-size: 0.80rem;
+  font-size: 0.90rem;
   cursor: pointer;
-  width: 100%;
-  flex-shrink: 0;
+  padding: 2px 5px;
+  width: auto;
 }
 
 .btn-vender:hover { background: #ef4444; color: #fff; }
@@ -327,8 +330,8 @@
 }
 
 .tienda-card img {
-  width: 100px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
 }
 
@@ -337,6 +340,25 @@
 .card-nombre { font-size: 1rem; color: #aaa; }
 .card-puntos { font-size: 1rem;    font-weight: bold; color: #4ade80; }
 .card-costo  { font-size: 1rem; color: #f5c518; font-weight: bold; }
+.card-rareza {
+  font-size: 0.55rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-rareza {
+  font-size: 0.55rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+.rareza-texto-comun      { color: #4ade80; }
+.rareza-texto-rara       { color: #3b82f6; }
+.rareza-texto-epica      { color: #a855f7; }
+.rareza-texto-legendaria { color: #f5c518; }
 
 .btn-comprar {
   background: #f5c518;

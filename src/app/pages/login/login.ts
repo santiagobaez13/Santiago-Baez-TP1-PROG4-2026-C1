@@ -15,8 +15,9 @@ export class Login {
 
 usuariosRapidos = [
   { email: 'test@gmail.com', password: '123456', nombre: 'Admin' },
-  { email: 'mod@gmail.com', password: '123456', nombre: 'Mod' },
-  { email: 'vip@gmail.com', password: '123456', nombre: 'Vip' },
+  { email: 'agustin@gmail.com', password: '123456', nombre: 'Agustin' },
+  { email: 'natalia@gmail.com', password: '123456', nombre: 'Natalia' },
+  { email: 'ramiro@gmail.com', password: '123456', nombre: 'Ramiro' },
 ];
   formulario = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
