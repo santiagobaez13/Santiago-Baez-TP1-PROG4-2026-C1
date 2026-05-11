@@ -1,10 +1,9 @@
 # 🎮 Sala de Juegos — TP #1 Programación IV
 
 Aplicación frontend desarrollada en **Angular** para la materia Programación IV (4º Cuatrimestre).  
-Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos.
+Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos con ranking global.
 
 ---
-> 🚧 **Proyecto en desarrollo** — Se actualiza sprint a sprint.
 
 ## 🚀 Deploy
 
@@ -16,28 +15,31 @@ Permite a los usuarios registrarse, iniciar sesión y jugar distintos juegos.
 
 La Sala de Juegos es una aplicación web que ofrece:
 
-- Registro e inicio de sesión de usuarios
+- Registro e inicio de sesión de usuarios con Supabase
 - 4 juegos con condiciones de victoria y derrota claras
+- Puntajes basados en velocidad y desempeño
 - Sala de chat global en tiempo real
-- Estadísticas y resultados por jugador y por juego
+- Tabla de clasificación por juego
 - Página "Quién Soy" con datos del alumno y explicación del juego propio
 
 ---
 
 ## 🧩 Juegos disponibles
 
-| Juego | Descripción |
-|---|---|
-| 🎯 Ahorcado | Adivinar la palabra letra por letra usando botones del abecedario |
-| 🃏 Mayor o Menor | Adivinar si la próxima carta del mazo es mayor o menor |
-| ❓ Preguntados | Responder preguntas de una API externa con opciones múltiples |
-| 🎮 Brainrot Shop | Juego de compras estratégicas inspirado en la tienda del TFT. El jugador dispone de 1 minuto y una cantidad inicial de oro para comprar brainrots de una tienda rotativa, con el objetivo de conseguir la mayor puntuación posible antes de que se acabe el tiempo|
+| Juego | Descripción | Puntaje máximo |
+|---|---|---|
+| 💀 Ahorcado | Adivinar la palabra letra por letra. Bonus por velocidad. | ~1000 pts |
+| 🃏 Mayor o Menor | Adivinar si la próxima carta es mayor o menor. Timer por carta. | ~1000 pts |
+| ❓ Preguntados | Responder preguntas de superhéroes con timer por pregunta. | ~1000 pts |
+| 🛒 Brainrot Shop | Juego de compras estratégicas inspirado en TFT. Comprá, fusioná y maximizá tu puntaje en 120 segundos. | ~1000 pts |
 
 ---
 
 ## 🛠️ Tecnologías
 
-- [Angular](https://angular.dev/) — Framework frontend
+- [Angular 19](https://angular.dev/) — Framework frontend con Signals y componentes standalone
+- [Supabase](https://supabase.com/) — Backend, autenticación y base de datos en tiempo real
+- TypeScript
 
 ---
 
@@ -59,13 +61,22 @@ ng serve
 
 ---
 
-
 ## 📅 Sprints
 
-- [X] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
-- [X] **Sprint 2** — Login, Registro con Supabase/Firebase, Home con estado de sesión
-- [X] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
-- [ ] **Sprint 4** — Preguntados, Juego propio, Listado de resultados
+- [x] **Sprint 1** — Proyecto base, componentes, navegación, Quién Soy con GitHub API, favicon
+- [x] **Sprint 2** — Login, Registro con Supabase, Home con estado de sesión, Guards de ruta
+- [x] **Sprint 3** — Ahorcado, Mayor o Menor, Sala de chat en tiempo real
+- [x] **Sprint 4** — Preguntados con API externa, Brainrot Shop, Tabla de clasificación por juego
+
+---
+
+## 🗃️ Base de datos
+
+| Tabla | Descripción |
+|---|---|
+| `usuarios` | Datos de registro de cada jugador |
+| `partidas` | Resultados de cada partida con puntaje, duración y detalles |
+| `mensajes` | Mensajes del chat global con usuario y timestamp |
 
 ---
 
