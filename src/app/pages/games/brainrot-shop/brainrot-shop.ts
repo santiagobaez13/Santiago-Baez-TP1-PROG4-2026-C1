@@ -50,6 +50,32 @@ export class BrainrotShop implements OnDestroy {
 
   pool = new Map<number, number>();
   private intervalTiempo: any;
+  
+  private sonidos: Record<number, HTMLAudioElement> = {
+  1:  new Audio('sounds/Noobini Pizzanini.mp3'),
+  2:  new Audio('sounds/Tralalero Tralala.mp3'),
+  3:  new Audio('sounds/Lirili Larila.mp3'),
+  4:  new Audio('sounds/Trippi Troppi.mp3'),
+  5:  new Audio('sounds/Ballerina Cappuccina.mp3'),
+  6:  new Audio('sounds/Boneca Ambalabu.mp3'),
+  7:  new Audio('sounds/Cooki and Milki.mp3'),
+  8:  new Audio('sounds/Burguro and Fryuro.mp3'),
+  11: new Audio('sounds/Brr Brr Patapim.mp3'),
+  12: new Audio('sounds/Chimpanzini Bananini.mp3'),
+  13: new Audio('sounds/Hydra Bunny.mp3'),
+  14: new Audio('sounds/Bombardiro Crocodilo.mp3'),
+  15: new Audio('sounds/Love Love Bear.mp3'),
+  16: new Audio('sounds/Frigo Camelo.mp3'),
+  17: new Audio('sounds/Strawberry Elephant.mp3'),
+  18: new Audio('sounds/Dragon Cannelloni.mp3'),
+  20: new Audio('sounds/Griffin.mp3'),
+  23: new Audio('sounds/Tung Tung Tung Sahur.mp3'),
+  24: new Audio('sounds/La Vacca Saturno Saturnita.mp3'),
+  25: new Audio('sounds/Nuclearo Dinossauro.mp3'),
+  26: new Audio('sounds/Cappuccino Assassino.mp3'),
+  27: new Audio('sounds/Bombombini Gusini.mp3'),
+  28: new Audio('sounds/Matteo.mp3'),
+};
 
   colorTiempo = computed(() => {
     if (this.tiempoRestante() > 40) return 'verde';
@@ -61,10 +87,11 @@ export class BrainrotShop implements OnDestroy {
     Array(Math.max(0, this.maxSlots - this.tablero().length)).fill(0)
   );
 
-  private reproducir(audio: HTMLAudioElement) {
-    audio.currentTime = 0;
-    audio.play();
-  }
+private reproducir(audio: HTMLAudioElement) {
+  audio.pause();
+  audio.currentTime = 0;
+  audio.play();
+}
 
   iniciarJuego() {
     this.oro.set(60);
@@ -163,6 +190,8 @@ export class BrainrotShop implements OnDestroy {
     }
 
     this.puntaje.update(p => p + brainrot.puntos);
+    const sonido = this.sonidos[brainrot.id];
+          if (sonido) this.reproducir(sonido);
 
     const nueva: BrainrotTablero = {
       uid: crypto.randomUUID(),
