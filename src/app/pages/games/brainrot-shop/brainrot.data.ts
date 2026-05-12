@@ -14,14 +14,7 @@ export interface BrainrotTablero {
   brainrot: Brainrot;
   estrellas: 1 | 2 | 3;
 }
-
-export const MULTIPLICADORES_ESTRELLAS: Record<1 | 2 | 3, number> = {
-  1: 1.0,
-  2: 2.5,
-  3: 5.0,
-};
-
-export const PROBABILIDADES: Record<Rareza, number> = {
+export const PROBABILIDADES = {
   comun:      0.55,
   rara:       0.30,
   epica:      0.12,
