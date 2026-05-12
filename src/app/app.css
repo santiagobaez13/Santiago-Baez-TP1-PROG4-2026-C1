@@ -146,4 +146,6 @@ footer {
   bottom: 84px;
   right: 20px;
   z-index: 999;
+  width: 350px;
+  height: 500px;
 }

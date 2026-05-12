@@ -28,28 +28,28 @@ export const BRAINROTS: Brainrot[] = [
   { id: 7,  nombre: 'Cooki and Milki',             imagen: 'brainrots/Cooki and Milki.png',            rareza: 'comun',      costo: 4,  puntos: 10, estrellas: 1 },
   { id: 11, nombre: 'Brr Brr Patapim',            imagen: 'brainrots/Brr Brr Patapim.png',            rareza: 'comun',      costo: 4,  puntos: 10, estrellas: 1 },
 
-  // RARAS — costo 6, puntos     20
-  { id: 2,  nombre: 'Tralalero Tralala',           imagen: 'brainrots/Tralalero Tralala.png',          rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 3,  nombre: 'Lirili Larila',               imagen: 'brainrots/Lirili Larila.png',              rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 4,  nombre: 'Trippi Troppi',               imagen: 'brainrots/Trippi Troppi.png',              rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 5,  nombre: 'Ballerina Cappuccina',        imagen: 'brainrots/Ballerina Cappuccina.png',       rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 8,  nombre: 'Burguro and Fryuro',          imagen: 'brainrots/Burguro and Fryuro.png',         rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 12, nombre: 'Chimpanzini Bananini',        imagen: 'brainrots/Chimpanzini Bananini.png',       rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 16, nombre: 'Frigo Camelo',                imagen: 'brainrots/Frigo Camelo.png',               rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
-  { id: 26, nombre: 'Cappuccino Assassino',        imagen: 'brainrots/Cappuccino Assassino.png',       rareza: 'rara',       costo: 6,  puntos: 20, estrellas: 1 },
+  // RARAS — costo 6, puntos     36
+  { id: 2,  nombre: 'Tralalero Tralala',           imagen: 'brainrots/Tralalero Tralala.png',          rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 3,  nombre: 'Lirili Larila',               imagen: 'brainrots/Lirili Larila.png',              rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 4,  nombre: 'Trippi Troppi',               imagen: 'brainrots/Trippi Troppi.png',              rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 5,  nombre: 'Ballerina Cappuccina',        imagen: 'brainrots/Ballerina Cappuccina.png',       rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 8,  nombre: 'Burguro and Fryuro',          imagen: 'brainrots/Burguro and Fryuro.png',         rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 12, nombre: 'Chimpanzini Bananini',        imagen: 'brainrots/Chimpanzini Bananini.png',       rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 16, nombre: 'Frigo Camelo',                imagen: 'brainrots/Frigo Camelo.png',               rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
+  { id: 26, nombre: 'Cappuccino Assassino',        imagen: 'brainrots/Cappuccino Assassino.png',       rareza: 'rara',       costo: 6,  puntos: 36, estrellas: 1 },
 
-  // EPICAS — costo 8, puntos 35
-  { id: 13, nombre: 'Hydra Bunny',                 imagen: 'brainrots/Hydra Bunny.png',                rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 14, nombre: 'Bombardiro Crocodilo',        imagen: 'brainrots/Bombardiro Crocodilo.png',       rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 15, nombre: 'Love Love Bear',              imagen: 'brainrots/Love Love Bear.png',             rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 23, nombre: 'Tung Tung Tung Sahur',        imagen: 'brainrots/Tung Tung Tung Sahur.png',      rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 24, nombre: 'La Vacca Saturno Saturnita',  imagen: 'brainrots/La Vacca Saturno Saturnita.png', rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 25, nombre: 'Nuclearo Dinossauro',         imagen: 'brainrots/Nuclearo Dinossauro.png',        rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 27, nombre: 'Bombombini Gusini',           imagen: 'brainrots/Bombombini Gusini.png',          rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
-  { id: 28, nombre: 'Matteo',                      imagen: 'brainrots/Matteo.png',                     rareza: 'epica',      costo: 8,  puntos: 35, estrellas: 1 },
+  // EPICAS — costo 8, puntos 70
+  { id: 13, nombre: 'Hydra Bunny',                 imagen: 'brainrots/Hydra Bunny.png',                rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 14, nombre: 'Bombardiro Crocodilo',        imagen: 'brainrots/Bombardiro Crocodilo.png',       rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 15, nombre: 'Love Love Bear',              imagen: 'brainrots/Love Love Bear.png',             rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 23, nombre: 'Tung Tung Tung Sahur',        imagen: 'brainrots/Tung Tung Tung Sahur.png',      rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 24, nombre: 'La Vacca Saturno Saturnita',  imagen: 'brainrots/La Vacca Saturno Saturnita.png', rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 25, nombre: 'Nuclearo Dinossauro',         imagen: 'brainrots/Nuclearo Dinossauro.png',        rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 27, nombre: 'Bombombini Gusini',           imagen: 'brainrots/Bombombini Gusini.png',          rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
+  { id: 28, nombre: 'Matteo',                      imagen: 'brainrots/Matteo.png',                     rareza: 'epica',      costo: 8,  puntos: 70, estrellas: 1 },
 
-  // LEGENDARIAS — costo 12, puntos 60
-  { id: 17, nombre: 'Strawberry Elephant',         imagen: 'brainrots/Strawberry Elephant.png',        rareza: 'legendaria', costo: 12, puntos: 60, estrellas: 1 },
-  { id: 18, nombre: 'Dragon Cannelloni',           imagen: 'brainrots/Dragon Cannelloni.png',          rareza: 'legendaria', costo: 12, puntos: 60, estrellas: 1 },
-  { id: 20, nombre: 'Griffin',                     imagen: 'brainrots/Griffin.png',                    rareza: 'legendaria', costo: 12, puntos: 60, estrellas: 1 },
+  // LEGENDARIAS — costo 12, puntos 150
+  { id: 17, nombre: 'Strawberry Elephant',         imagen: 'brainrots/Strawberry Elephant.png',        rareza: 'legendaria', costo: 12, puntos: 150, estrellas: 1 },
+  { id: 18, nombre: 'Dragon Cannelloni',           imagen: 'brainrots/Dragon Cannelloni.png',          rareza: 'legendaria', costo: 12, puntos: 150, estrellas: 1 },
+  { id: 20, nombre: 'Griffin',                     imagen: 'brainrots/Griffin.png',                    rareza: 'legendaria', costo: 12, puntos: 150, estrellas: 1 },
 ];

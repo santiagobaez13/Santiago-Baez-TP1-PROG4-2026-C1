@@ -19,6 +19,11 @@ export class Chat implements OnInit, OnDestroy {
     return this.authService.usuarioActual()?.user_metadata?.['nombre'] ?? 'Anónimo';
   }
 
+  scrollAlFondo() {
+  const container = document.getElementById('c-mensajes');
+  if (container) container.scrollTop = container.scrollHeight;
+}
+
   enviar() {
     if (!this.contenido.trim()) return;
     this.supabaseService.enviarMensaje(this.usuario, this.contenido);
@@ -28,11 +33,15 @@ export class Chat implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> {
     const data = (await this.supabaseService.traerMensajesYaExistentes()) as IMensaje[];
     this.mensajes.set(data);
+    setTimeout(() => this.scrollAlFondo(), 100);
+
 
     this.supabaseService.canal
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mensajes' },
         (data) => {
           this.mensajes.update((valorAnterior) => [...valorAnterior, data.new as IMensaje]);
+          setTimeout(() => this.scrollAlFondo(), 100);
+
         }
       ).subscribe();
   }
