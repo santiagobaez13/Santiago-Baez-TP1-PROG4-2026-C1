@@ -22,6 +22,7 @@ export class Preguntados implements OnInit, OnDestroy {
   partidasS = inject(PartidasService);
   heroService = inject(HeroService);
 
+  // Tiempo en segundos que tiene el jugador para responder cada pregunta
   readonly TIEMPO_POR_PREGUNTA = 15;
 
   vista: string = 'lobby';
@@ -29,6 +30,7 @@ export class Preguntados implements OnInit, OnDestroy {
   preguntas: Pregunta[] = [];
   preguntaActual: number = 0;
   respuestaSeleccionada: string = '';
+  tiempoAgotado: boolean = false;
   aciertos: number = 0;
   puntaje: number = 0;
   estado: string = 'jugando';
@@ -41,6 +43,7 @@ export class Preguntados implements OnInit, OnDestroy {
   private intervalPregunta: any;
 
   ngOnInit() {
+    // Precargo los heroes al iniciar el componente
     this.heroService.cargarHeroes();
   }
 
@@ -56,11 +59,13 @@ export class Preguntados implements OnInit, OnDestroy {
     this.puntaje = 0;
     this.estado = 'jugando';
     this.respuestaSeleccionada = '';
+    this.tiempoAgotado = false;
     this.tiempoInicio = Date.now();
     this.vista = 'juego';
     this.iniciarTimerPregunta();
   }
 
+  // Inicio el timer de cada pregunta
   iniciarTimerPregunta() {
     clearInterval(this.intervalPregunta);
     this.tiempoPreguntaInicio = Date.now();
@@ -70,18 +75,22 @@ export class Preguntados implements OnInit, OnDestroy {
       const transcurrido = Math.floor((Date.now() - this.tiempoPreguntaInicio) / 1000);
       this.tiempoPregunta = Math.max(0, this.TIEMPO_POR_PREGUNTA - transcurrido);
 
+      // Si se acaba el tiempo marco la pregunta como agotada y paso a la siguiente
       if (this.tiempoPregunta <= 0) {
         clearInterval(this.intervalPregunta);
-        this.respuestaSeleccionada = '__timeout__';
+        this.tiempoAgotado = true;
+        this.respuestaSeleccionada = 'timeout';
         setTimeout(() => this.siguientePregunta(), 1000);
       }
     }, 200);
   }
 
+  // Mezclo un array y devuelvo la cantidad pedida
   aleatorio(arr: any[], cantidad: number): any[] {
     return [...arr].sort(() => Math.random() - 0.5).slice(0, cantidad);
   }
 
+  // Genero las 10 preguntas mezclando imagen y editorial
   generarPreguntas() {
     const seleccionados = this.aleatorio(this.heroes, this.totalPreguntas);
     this.preguntas = seleccionados.map((heroe, i) => {
@@ -90,6 +99,7 @@ export class Preguntados implements OnInit, OnDestroy {
     });
   }
 
+  // Pregunta de identificar al personaje por imagen
   preguntaImagen(heroe: Heroe): Pregunta {
     const incorrectos = this.aleatorio(
       this.heroes.filter(h => h.id !== heroe.id), 3
@@ -103,6 +113,7 @@ export class Preguntados implements OnInit, OnDestroy {
     };
   }
 
+  // Pregunta de adivinar la editorial del personaje
   preguntaEditorial(heroe: Heroe): Pregunta {
     return {
       tipo: 'editorial',
@@ -113,6 +124,7 @@ export class Preguntados implements OnInit, OnDestroy {
     };
   }
 
+  // Al seleccionar calculo el puntaje segun el tiempo que tardo en responder
   seleccionarRespuesta(opcion: string) {
     if (this.respuestaSeleccionada) return;
     clearInterval(this.intervalPregunta);
@@ -128,6 +140,7 @@ export class Preguntados implements OnInit, OnDestroy {
 
   siguientePregunta() {
     this.respuestaSeleccionada = '';
+    this.tiempoAgotado = false;
     if (this.preguntaActual < this.totalPreguntas - 1) {
       this.preguntaActual++;
       this.iniciarTimerPregunta();

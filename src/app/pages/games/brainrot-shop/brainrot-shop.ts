@@ -72,7 +72,7 @@ export class BrainrotShop implements OnDestroy {
   // Contador para generar un ID unico a cada ficha del tablero
   private contadorUid = 0;
 
-  // Computed se recalcula solo cuando cambia tiempoRestante
+  // Computed se recalcula solo cuando cambia tiempovbestante
   colorTiempo = computed(() => {
     if (this.tiempoRestante() > 40) return 'verde';
     if (this.tiempoRestante() > 15) return 'amarillo';

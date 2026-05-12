@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { AuthService } from './auth/auth.service';
 import { Chat } from './chat/chat';
-import { HeroService } from './services/hero.service'; // ← agregá el import
+import { HeroService } from './services/hero.service'; 
 
 @Component({
   selector: 'app-root',

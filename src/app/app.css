@@ -1,7 +1,3 @@
-body {
-  background-image: url('/fondohome.jpg');
-  background-size: cover;
-}
 
 header {
   background-color: #111111;
@@ -149,4 +145,5 @@ footer {
   position: fixed;
   bottom: 84px;
   right: 20px;
+  z-index: 999;
 }
