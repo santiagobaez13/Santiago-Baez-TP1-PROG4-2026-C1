@@ -72,7 +72,7 @@ export class BrainrotShop implements OnDestroy {
   // Contador para generar un ID unico a cada ficha del tablero
   private contadorUid = 0;
 
-  // Computed se recalcula solo cuando cambia tiempovbestante
+  // Computed se recalcula solo cuando cambia tiempoRestante
   colorTiempo = computed(() => {
     if (this.tiempoRestante() > 40) return 'verde';
     if (this.tiempoRestante() > 15) return 'amarillo';
@@ -180,10 +180,11 @@ export class BrainrotShop implements OnDestroy {
     }
     this.tienda.set([...resultado]);
   }
-
+/// ahora podes comprar en tienda si te falta 1 ficha para completar una de 3 estrellas aunque tengas el maximo de slots ocupado
+// comprar un brainrot de la tienda, se fija si tenes oro y espacio o si podes completar una ficha de 3 estrellas, descuenta el oro, actualiza la pool, agrega el brainrot al tablero y chequea si se puede fusionar
   comprar(brainrot: Brainrot, index: number) {
-    if (this.oro() < brainrot.costo || this.tablero().length >= this.maxSlots) return;
-
+    if (this.oro() < brainrot.costo) return;
+    if (this.tablero().length >= this.maxSlots && !this.puedeCompletar(brainrot)) return;
     const disponibles = this.pool.get(brainrot.id) ?? 0;
     if (disponibles <= 0) return;
 
@@ -215,6 +216,13 @@ export class BrainrotShop implements OnDestroy {
 
     this.tablero.update(t => [...t, nueva]);
     this.intentarFusion(brainrot.id);
+      if (this.tablero().length > this.maxSlots) {
+            this.tablero.update(t => t.slice(0, this.maxSlots));
+      }
+
+
+        
+    
   }
 
   vender(slot: BrainrotTablero) {
@@ -314,6 +322,13 @@ export class BrainrotShop implements OnDestroy {
     this.musicaFondo.currentTime = 0;
     this.vista.set('lobby');
   }
+  /// hotfix: a pedido feedback de la comunidad se agrega la funcionalidad de que si en tienda tenes el que completaria un 3 estrellas podes comprarlo aunque tengas el maximo de slots, para que no se te trabe la partida y puedas seguir jugando, ademas de que es una estrategia interesante a implementar
+puedeCompletar(brainrot: Brainrot): boolean {
+  const en1estrella = this.tablero().filter(
+    b => b.brainrot.id === brainrot.id && b.estrellas === 1
+  ).length;
+  return en1estrella >= 2;
+}
 
   // Limpio el intervalo y la musica cuando el componente se destruye
   ngOnDestroy() {

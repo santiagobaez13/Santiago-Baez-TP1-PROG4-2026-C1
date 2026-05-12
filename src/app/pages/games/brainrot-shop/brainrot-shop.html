@@ -93,7 +93,8 @@
                 <span class="card-nombre">{{ item.nombre }}</span>
                 <span class="card-puntos">+{{ item.puntos }} pts</span>
                 <span class="card-costo">💰 {{ item.costo }}</span>
-                <button class="btn-comprar" (click)="comprar(item, $index)" [disabled]="oro() < item.costo || tablero().length >= maxSlots">
+                <button class="btn-comprar" (click)="comprar(item, $index)" 
+                  [disabled]="oro() < item.costo || (tablero().length >= maxSlots && !puedeCompletar(item))">
                   Comprar
                 </button>
               </div>
