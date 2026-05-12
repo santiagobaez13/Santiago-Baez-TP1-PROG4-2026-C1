@@ -50,7 +50,8 @@ export class BrainrotShop implements OnDestroy {
 
   pool = new Map<number, number>();
   private intervalTiempo: any;
-  
+/// Tributo a  un juegazo
+  private musicaFondo = new Audio('sounds/brainrotshopsong.mp3');
   private sonidos: Record<number, HTMLAudioElement> = {
   1:  new Audio('sounds/Noobini Pizzanini.mp3'),
   2:  new Audio('sounds/Tralalero Tralala.mp3'),
@@ -103,6 +104,9 @@ private reproducir(audio: HTMLAudioElement) {
     this.generarTienda();
     this.vista.set('juego');
     this.iniciarTemporizadores();
+    this.musicaFondo.loop = true;
+    this.musicaFondo.volume = 0.3;
+    this.musicaFondo.play();
   }
 
   inicializarPool() {
@@ -132,6 +136,8 @@ private reproducir(audio: HTMLAudioElement) {
     clearInterval(this.intervalTiempo);
     this.vista.set('resultado');
     this.guardarPartida();
+    this.musicaFondo.pause();
+    this.musicaFondo.currentTime = 0;
   }
 
   guardarPartida() {
@@ -278,9 +284,12 @@ private reproducir(audio: HTMLAudioElement) {
   volverALobby() {
     clearInterval(this.intervalTiempo);
     this.vista.set('lobby');
+    this.musicaFondo.pause();
+    this.musicaFondo.currentTime = 0;
   }
 
   ngOnDestroy() {
     clearInterval(this.intervalTiempo);
+    this.musicaFondo.pause();
   }
 }
