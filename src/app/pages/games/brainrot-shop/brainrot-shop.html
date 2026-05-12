@@ -11,6 +11,15 @@
           <li>Tenés 120 segundos. No te quedes mirando.</li>
         </ul>
     </div>
+    <div class="estrategia">
+      <p>ESTRATEGIA</p>
+        <ul>
+        <li>Arrancá comprando comunes baratos (4💰) y juntá 3 iguales</li>
+        <li>Al fusionar a ★★★ vendelos y vas a recuperar mucho oro</li>
+        <li>Con ese oro comprá raras, épicas o legendarias que valen más puntos</li>
+        <li>Cada 10 segundos recibís 5💰 extra , usalo bien</li>
+      </ul>
+    </div>
     <button (click)="iniciarJuego()">JUGAR 🚀</button>
   </div>
 }
@@ -44,7 +53,9 @@
           <div class="slots">
             @for (slot of tablero(); track slot.uid) {
               <div class="slot rareza-{{ slot.brainrot.rareza }}" [class.fusion]="slot.uid === uidFusion()">
-                <span class="slot-puntos-badge">{{ slot.brainrot.puntos }}pts</span>
+                <span class="slot-puntos-badge">
+                {{ slot.estrellas === 1 ? slot.brainrot.puntos : slot.estrellas === 2 ? slot.brainrot.puntos * 5 : slot.brainrot.puntos * 32 }}pts
+                </span>
                 @if (slot.brainrot.imagen.startsWith('brainrots/')) {
                   <img [src]="slot.brainrot.imagen" [alt]="slot.brainrot.nombre">
                 } @else {
