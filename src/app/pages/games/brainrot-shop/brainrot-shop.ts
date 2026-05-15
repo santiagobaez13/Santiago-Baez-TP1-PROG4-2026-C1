@@ -64,6 +64,8 @@ export class BrainrotShop implements OnDestroy {
   tienda = signal<Brainrot[]>([]);
   uidFusion = signal<string>('');
   maxSlots = 8;
+  private teclaListener: any;
+
 
   // Pool de fichas disponibles, uso un Map con id del brainrot como clave y cantidad como valor
   pool = new Map<number, number>();
@@ -105,6 +107,13 @@ export class BrainrotShop implements OnDestroy {
     this.musicaFondo.loop = true;
     this.musicaFondo.volume = 0.3;
     this.musicaFondo.play();
+    //nueva funcion poder hacer reroll con la tecla D del teclado
+    this.teclaListener = (event: KeyboardEvent) => { 
+          if (event.key === 'd' || event.key === 'D') {
+            this.reroll();
+          }
+        }
+    document.addEventListener('keydown', this.teclaListener);
   }
 
   // Cargo la pool con las copias disponibles de cada brainrot
@@ -139,6 +148,8 @@ export class BrainrotShop implements OnDestroy {
     this.guardarPartida();
     this.musicaFondo.pause();
     this.musicaFondo.currentTime = 0;
+    document.removeEventListener('keydown', this.teclaListener) ;
+    
   }
 
   guardarPartida() {
@@ -316,12 +327,13 @@ export class BrainrotShop implements OnDestroy {
     return slot.brainrot.costo * 9;
   }
 
-  volverALobby() {
-    clearInterval(this.intervalTiempo);
-    this.musicaFondo.pause();
-    this.musicaFondo.currentTime = 0;
-    this.vista.set('lobby');
-  }
+volverALobby() {
+  clearInterval(this.intervalTiempo);
+  this.musicaFondo.pause();
+  this.musicaFondo.currentTime = 0;
+  document.removeEventListener('keydown', this.teclaListener);
+  this.vista.set('lobby');
+}
   /// hotfix: a pedido feedback de la comunidad se agrega la funcionalidad de que si en tienda tenes el que completaria un 3 estrellas podes comprarlo aunque tengas el maximo de slots, para que no se te trabe la partida y puedas seguir jugando, ademas de que es una estrategia interesante a implementar
 puedeCompletar(brainrot: Brainrot): boolean {
   const en1estrella = this.tablero().filter(
@@ -334,5 +346,7 @@ puedeCompletar(brainrot: Brainrot): boolean {
   ngOnDestroy() {
     clearInterval(this.intervalTiempo);
     this.musicaFondo.pause();
+    document.removeEventListener('keydown', this.teclaListener);
+
   }
 }

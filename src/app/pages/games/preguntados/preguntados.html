@@ -1,22 +1,37 @@
 @if (vista === 'lobby') {
   <div class="lobby">
+    <div class="reglas">
+      <p>REGLAS</p>
+      <ul>
+        <li>Se muestran personajes de Marvel y DC Comics</li>
+        <li>Identificá al personaje por su imagen o adiviná su editorial</li>
+        <li>Tenés 15 segundos por pregunta — respondé rápido para más puntos</li>
+        <li>Respuesta correcta a tiempo: hasta 100 pts. Tarde o mal: 0 pts</li>
+        <li>Son 10 preguntas. Concentrate.</li>
+      </ul>
+    </div>
     <button class="btn-play" (click)="iniciarJuego()" [disabled]="cargando">
-      {{ cargando ? 'CARGANDO...' : 'PLAY' }}
+      {{ cargando ? 'CARGANDO...' : 'JUGAR 🚀' }}
     </button>
   </div>
 }
 
-@if (vista === 'juego') {
+@if (vista === 'juego' && estado !== 'finalizado') {
   <div class="juego">
-    <h2>Preguntados</h2>
-    <p>Pregunta {{ preguntaActual + 1 }} / {{ totalPreguntas }} — Aciertos: {{ aciertos }}</p>
+    <div class="juego-header">
+      <h2>Preguntados</h2>
+      <p>Pregunta {{ preguntaActual + 1 }} / {{ totalPreguntas }} — Aciertos: {{ aciertos }}</p>
+    </div>
+
     <p class="timer" [class.urgente]="tiempoPregunta <= 5">⏱️ {{ tiempoPregunta }}s</p>
 
     @if (pregunta) {
-      <div class="pregunta">
+      <div class="imagen-wrap">
         <img [src]="pregunta.imagen" [alt]="'Pregunta ' + (preguntaActual + 1)" />
-        <h3>{{ pregunta.enunciado }}</h3>
+      </div>
 
+      <div class="pregunta-footer">
+        <h3>{{ pregunta.enunciado }}</h3>
         <div class="opciones">
           @for (opcion of pregunta.opciones; track opcion) {
             <button
@@ -28,12 +43,11 @@
             </button>
           }
         </div>
-
         @if (respuestaSeleccionada) {
           <div class="feedback">
             @if (respuestaSeleccionada === pregunta.respuestaCorrecta) {
               <p class="resultado gano">¡Correcto!</p>
-            } @else if (respuestaSeleccionada === '__timeout__') {
+            } @else if (tiempoAgotado) {
               <p class="resultado perdio">¡Tiempo! Era: {{ pregunta.respuestaCorrecta }}</p>
             } @else {
               <p class="resultado perdio">Incorrecto. Era: {{ pregunta.respuestaCorrecta }}</p>
@@ -49,10 +63,10 @@
 }
 
 @if (vista === 'juego' && estado === 'finalizado') {
-  <div class="juego">
+  <div class="resultado-pantalla">
     <h2>¡Partida terminada!</h2>
+    <p class="puntaje">{{ puntaje }}</p>
     <p>Aciertos: {{ aciertos }} / {{ totalPreguntas }}</p>
-    <p>Puntaje: {{ puntaje }}</p>
     <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
   </div>
 }
