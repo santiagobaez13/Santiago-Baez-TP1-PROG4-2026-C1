@@ -1,36 +1,80 @@
 @if (vista() === 'lobby') {
   <div class="lobby">
-    <button class="btn-play" (click)="iniciarJuego()">PLAY</button>
+    <div class="reglas">
+      <p>REGLAS</p>
+      <ul>
+        <li>Se muestra una carta del mazo — adiviná si la siguiente es mayor o menor</li>
+        <li>Respondé rápido — más velocidad, más puntos por carta</li>
+        <li>Si se acaba el tiempo por carta cuenta como fallo</li>
+        <li>Son 12 cartas. Cuántas podés acertar?</li>
+      </ul>
+    </div>
+    <button class="btn-play" (click)="iniciarJuego()">JUGAR 🚀</button>
   </div>
 }
 
-@if (vista() === 'juego') {
-  <div class="mesa">
-    <p class="score">SCORE: {{ puntaje() }}</p>
-    <p class="timer" [class.urgente]="tiempoCarta() <= 3">⏱️ {{ tiempoCarta() }}s</p>
+@if (vista() === 'juego' && estado() !== 'terminado') {
+  <div class="juego">
 
-    @if (cartaActual()) {
-      <div class="centro">
-        <div class="carta-container">
-          <img [src]="cartaActual()!.nombre + '.png'" [alt]="cartaActual()!.nombre" class="carta" />
-        </div>
-        <div class="acciones">
-          <p class="subtitulo">La siguiente carta es</p>
-          @if (resultado()) {
-            <p class="resultado-turno">{{ resultado() }}</p>
-          }
-          @if (estado() === 'jugando') {
-            <button class="btn-mayor" (click)="elegir('mayor')">MAYOR ↑</button>
-            <button class="btn-menor" (click)="elegir('menor')">MENOR ↓</button>
-          }
-          @if (estado() === 'terminado') {
-            <p class="fin">Juego terminado</p>
-            <p>Acertadas: {{ acertadas() }} / {{ mazo().length - 1 }}</p>
-            <p>Puntaje: {{ puntaje() }}</p>
-            <button class="btn-volver" (click)="volverALobby()">Volver</button>
-          }
-        </div>
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">CARTA</span>
+        <span class="hud-valor">{{ progreso() }}</span>
       </div>
-    }
+      <div class="hud-item">
+        <span class="hud-label">TIEMPO</span>
+        <span class="hud-valor tiempo-{{ colorTiempo() }}">{{ tiempoCarta() }}s</span>
+      </div>
+      <div class="hud-item hud-puntaje">
+        <span class="hud-label">PUNTAJE</span>
+        <span class="hud-valor">{{ puntaje() }}</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ACIERTOS</span>
+        <span class="hud-valor">{{ acertadas() }}</span>
+      </div>
+    </div>
+
+    <div class="barra-tiempo-wrap">
+      <div class="barra-tiempo {{ colorTiempo() }}" [style.width.%]="(tiempoCarta() / TIEMPO_POR_CARTA) * 100"></div>
+    </div>
+
+    <div class="contenido">
+      @if (cartaActual()) {
+        <div class="carta-wrap">
+          <img [src]="cartaActual()!.nombre + '.png'" [alt]="cartaActual()!.nombre" class="carta" />
+          <span class="carta-nombre">{{ cartaActual()!.nombre | uppercase }}</span>
+        </div>
+
+        <div class="acciones">
+          <p class="subtitulo">La siguiente carta es...</p>
+
+          @if (resultado()) {
+            <p class="resultado-turno" [class.correcto]="resultado().includes('Correcto')" [class.incorrecto]="!resultado().includes('Correcto')">
+              {{ resultado() }}
+            </p>
+          }
+
+          <div class="botones">
+            <button class="btn-mayor" (click)="elegir('mayor')">↑ MAYOR</button>
+            <button class="btn-menor" (click)="elegir('menor')">↓ MENOR</button>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+}
+
+@if (vista() === 'juego' && estado() === 'terminado') {
+  <div class="resultado">
+    <div class="resultado-card">
+      <h2>🃏 Partida terminada</h2>
+      <p class="resultado-puntaje">{{ puntaje() }}</p>
+      <p class="resultado-label">PUNTOS</p>
+      <p>Acertadas: {{ acertadas() }} / {{ mazo().length - 1 }}</p>
+      <p>Falladas: {{ falladas() }}</p>
+      <button class="btn-volver" (click)="volverALobby()">Volver al menú</button>
+    </div>
   </div>
 }

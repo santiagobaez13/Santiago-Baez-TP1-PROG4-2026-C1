@@ -124,6 +124,12 @@ export class MayorOMenor implements OnDestroy {
     }
   }
 
+  colorTiempo = computed(() => {
+  if (this.tiempoCarta() > 6) return 'verde';
+  if (this.tiempoCarta() > 3) return 'amarillo';
+  return 'rojo';
+});
+
   async guardar() {
     const duracion = Math.floor((Date.now() - this.tiempoInicio) / 1000);
     await this.partidasS.guardarPartida(
