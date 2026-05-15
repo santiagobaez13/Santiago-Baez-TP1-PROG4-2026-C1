@@ -1,42 +1,91 @@
 @if (vista() === 'lobby') {
   <div class="lobby">
-    <button class="btn-play" (click)="iniciarJuego()">PLAY</button>
+    <div class="reglas">
+      <p>REGLAS</p>
+      <ul>
+        <li>Adiviná palabras de cultura geek letra por letra</li>
+        <li>Tenés 6 intentos por palabra y 5 vidas en total</li>
+        <li>Si agotás los intentos perdés una vida y viene una nueva palabra</li>
+        <li>Respondé rápido — el bonus de velocidad suma puntos extra</li>
+        <li>Tenés 60 segundos. Cuántas palabras podés adivinar?</li>
+      </ul>
+    </div>
+    <button class="btn-play" (click)="iniciarJuego()">JUGAR 🚀</button>
   </div>
 }
 
-@if (vista() === 'juego') {
+@if (vista() === 'juego' && estado() !== 'finalizado') {
   <div class="juego">
-    <h2>Ahorcado</h2>
-    <p>Errores: {{ errores() }} / {{ maxErrores }}</p>
 
-    <div class="palabra">
-      @for (letra of palabraMostrada(); track $index) {
-        <span>{{ letra }}</span>
-      }
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">TIEMPO</span>
+        <span class="hud-valor tiempo-{{ colorTiempo() }}">{{ tiempoRestante() }}s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">VIDAS</span>
+        <span class="hud-valor">
+          @for (v of [].constructor(vidas()); track $index) { ❤️ }
+        </span>
+      </div>
+      <div class="hud-item hud-puntaje">
+        <span class="hud-label">PUNTAJE</span>
+        <span class="hud-valor">{{ puntaje() }}</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PALABRAS</span>
+        <span class="hud-valor">{{ palabrasAdivinadas() }}</span>
+      </div>
     </div>
 
-    @if (estado() === 'jugando') {
+    <div class="barra-tiempo-wrap">
+      <div class="barra-tiempo {{ colorTiempo() }}" [style.width.%]="(tiempoRestante() / 60) * 100"></div>
+    </div>
+
+    <div class="contenido">
+
+      <div class="pista-card">
+        <span class="pista-categoria">{{ categoriaActual() }}</span>
+        <p class="pista-texto">{{ pistaActual() }}</p>
+      </div>
+
+      <div class="errores-wrap">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <div class="circulo-error" [class.activo]="errores() >= i"></div>
+        }
+      </div>
+
+      <div class="palabra">
+        @for (letra of palabraMostrada(); track $index) {
+          <span [class.revelada]="letra !== '_'">{{ letra }}</span>
+        }
+      </div>
+
       <div class="abecedario">
         @for (letra of abecedario; track letra) {
-          <button (click)="elegirLetra(letra)" [disabled]="letraUsada(letra)">
+          <button
+            (click)="elegirLetra(letra)"
+            [disabled]="letraUsada(letra)"
+            [class.correcta]="letraUsada(letra) && palabra().includes(letra)"
+            [class.incorrecta]="letraUsada(letra) && !palabra().includes(letra)">
             {{ letra }}
           </button>
         }
       </div>
-    }
 
-    @if (estado() === 'gano') {
-      <p class="resultado gano">¡Ganaste! Puntaje: {{ puntaje() }}</p>
-      <div class="botones-juego">
-        <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
-      </div>
-    }
+    </div>
 
-    @if (estado() === 'perdio') {
-      <p class="resultado perdio">Perdiste. La palabra era: {{ palabra() }}</p>
-      <div class="botones-juego">
-        <button class="reiniciar" (click)="volverALobby()">Volver al menú</button>
-      </div>
-    }
+  </div>
+}
+
+@if (vista() === 'juego' && estado() === 'finalizado') {
+  <div class="resultado">
+    <div class="resultado-card">
+      <h2>{{ vidas() <= 0 ? '💀 Sin vidas' : '⏱️ Tiempo!' }}</h2>
+      <p class="resultado-puntaje">{{ puntaje() }}</p>
+      <p class="resultado-label">PUNTOS</p>
+      <p>Palabras adivinadas: {{ palabrasAdivinadas() }}</p>
+      <button class="btn-volver" (click)="volverALobby()">Volver al menú</button>
+    </div>
   </div>
 }
